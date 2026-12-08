@@ -120,11 +120,6 @@ mt_srand( 7 ); // tetap supaya susunan sama setiap kali
         <h3 data-ms="Duit bisnes &amp; peribadi bercampur" data-en="Business &amp; personal money mixed up">Duit bisnes &amp; peribadi bercampur</h3>
         <p data-ms="Susah nak tahu untung sebenar, dan rekod jadi kelam-kabut bila tiba masa buat cukai." data-en="Hard to know your real profit, and records turn chaotic when tax time comes.">Susah nak tahu untung sebenar, dan rekod jadi kelam-kabut bila tiba masa buat cukai.</p>
       </li>
-      <li class="pcard" data-tag="TERLEPAS">
-        <span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg></span>
-        <h3 data-ms="Tak tahu apa yang boleh dituntut" data-en="Not sure what you can claim">Tak tahu apa yang boleh dituntut</h3>
-        <p data-ms="Resit pelepasan cukai dan perbelanjaan bisnes tak dikutip, jadi cukai dibayar lebih daripada sepatutnya." data-en="Tax relief receipts and business expenses go uncollected, so you pay more tax than you should.">Resit pelepasan cukai dan perbelanjaan bisnes tak dikutip, jadi cukai dibayar lebih daripada sepatutnya.</p>
-      </li>
     </ol>
     <p class="pclose" data-ms="Anda tidak sepatutnya menunggu sehingga hujung tahun untuk memahami keadaan kewangan perniagaan anda. <b>Resitku membantu anda bermula dengan lebih teratur, dari hari pertama.</b>" data-en="You shouldn't have to wait until year-end to understand your business finances. <b>Resitku helps you start more organised, from day one.</b>">Anda tidak sepatutnya menunggu sehingga hujung tahun untuk memahami keadaan kewangan perniagaan anda. <b>Resitku membantu anda bermula dengan lebih teratur, dari hari pertama.</b></p>
     </div>
