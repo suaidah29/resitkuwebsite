@@ -761,7 +761,22 @@ Text Domain: resitku
   .pplan-cta:hover, .pplan-cta:focus-visible { background: var(--yellow-soft); transform: translateY(-1px); outline: 2px solid var(--ink); outline-offset: 2px; }
   .pplan-cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
   .pakej-note { max-width: 600px; margin: 20px auto 0; font-size: 14px; line-height: 1.55; color: #7a7560; }
-  @media (max-width: 640px) { .pakej { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; } .pakej-grid { grid-template-columns: 1fr; } .pakej-in { padding: 64px 18px 22px; } }
+  /* pakej Virtual Accountant: 4 pelan, warna peringkat halus di bahagian atas kad */
+  .pakej--va { width: min(1180px, calc(100% - 32px)); }
+  .pakej-grid--4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .vplan { --tier: #8d8a7c; position: relative; overflow: hidden; padding-top: 28px; text-align: center; }
+  .vplan::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--tier); }
+  .vplan-basic { --tier: #E0A800; } .vplan-standard { --tier: #A87300; } .vplan-advance { --tier: #1c1c1c; }
+  .vplan-standard { border: 2px solid var(--yellow); }
+  .vplan h4 { margin-top: 0; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: #7E5300; }
+  .vplan .pplan-price { margin-top: 8px; }
+  .vplan .pplan-price small { margin-right: 3px; font-size: 16px; color: var(--ink); vertical-align: 12px; }
+  .vplan-limit { margin-top: 10px; padding: 8px 10px; border-radius: 14px; background: #FFF3C4; font: 700 12.5px/1.3 var(--font-head); color: #7E5300; }
+  .vplan-limit b { display: block; margin-top: 2px; font-size: 18px; color: var(--ink); }
+  .vplan ul { text-align: left; }
+  .vplan li { font-size: 14px; }
+  @media (max-width: 1040px) { .pakej-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .pakej { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; } .pakej-grid, .pakej-grid--4 { grid-template-columns: 1fr; } .pakej-in { padding: 64px 18px 22px; } }
   @media (prefers-reduced-motion: reduce) { .pakej[open] { animation: none; } }
   .oimg svg { width: 38%; max-width: 150px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .otag { position: absolute; top: 16px; left: 16px; padding: 6px 14px; border-radius: 999px; background: #fff; font: 800 13px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: #7E5300; }
