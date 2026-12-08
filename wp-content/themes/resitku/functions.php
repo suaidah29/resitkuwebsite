@@ -59,7 +59,7 @@ add_action( 'wp_head', function () {
 
 // Butang bantuan terapung (maskot resit melambai); klik = buka kad + butang mengecil.
 add_action( 'wp_footer', function () {
-	$wa = '60105538836';
+	$wa = resitku_whatsapp_number();
 	?>
 <div class="chatfab" id="chatfab">
   <div class="chatfab-card" id="chatfab-card" role="dialog" aria-label="Bantuan" hidden>
@@ -204,3 +204,4 @@ add_filter( 'rank_math/sitemap/page_content', function ( $xml ) {
 add_filter( 'rank_math/opengraph/facebook/locale', function ( $locale ) { return 'ms_MY'; } );
 
 require_once get_theme_file_path( 'seo.php' );
+require_once get_theme_file_path( 'site-editor.php' );

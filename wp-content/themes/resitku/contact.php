@@ -1,7 +1,7 @@
 <?php
 /** Halaman Hubungi (/hubungi). Dimuatkan oleh functions.php; mesej boleh diisi awal melalui ?mesej=. */
 $home = home_url( '/' );
-$wa   = '60105538836';
+$wa   = resitku_whatsapp_number();
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -66,7 +66,7 @@ $wa   = '60105538836';
       <button class="btn btn-yellow" type="submit"><span data-ms="Hantar melalui WhatsApp" data-en="Send via WhatsApp">Hantar melalui WhatsApp</span></button>
       <p class="note" data-ms="Mesej anda akan dibuka dalam WhatsApp untuk anda hantar kepada pasukan kami." data-en="Your message opens in WhatsApp for you to send to our team.">Mesej anda akan dibuka dalam WhatsApp untuk anda hantar kepada pasukan kami.</p>
       <div class="direct">
-        <span><span data-ms="WhatsApp terus:" data-en="WhatsApp directly:">WhatsApp terus:</span> <a href="https://wa.me/<?php echo esc_attr( $wa ); ?>" target="_blank" rel="noopener">+60 10-553 8836</a></span>
+        <span><span data-ms="WhatsApp terus:" data-en="WhatsApp directly:">WhatsApp terus:</span> <a href="https://wa.me/<?php echo esc_attr( $wa ); ?>" target="_blank" rel="noopener">+<?php echo esc_html( $wa ); ?></a></span>
         <a href="mailto:support@appvolusi.com">support@appvolusi.com</a>
       </div>
     </form>
