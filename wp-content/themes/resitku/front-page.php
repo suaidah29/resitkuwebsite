@@ -331,7 +331,7 @@ $partners = array(
       <div class="obody">
         <h3 data-ms="Upah Ejen Cukai Berlesen" data-en="Hire a Licensed Tax Agent">Upah Ejen Cukai Berlesen</h3>
         <p data-ms="Dihubungkan dengan ejen cukai berlesen rakan kami untuk urusan percukaian perniagaan anda." data-en="Get connected with our partner licensed tax agents for your business tax matters.">Dihubungkan dengan ejen cukai berlesen rakan kami untuk urusan percukaian perniagaan anda.</p>
-        <a class="olink" href="<?php echo esc_url( home_url( '/hubungi' ) ); ?>" data-ms="Hubungi Kami &rarr;" data-en="Contact Us &rarr;">Hubungi Kami &rarr;</a>
+        <a class="olink" href="#pakej-cukai" aria-haspopup="dialog" data-ms="Ketahui Lanjut &rarr;" data-en="Learn More &rarr;">Ketahui Lanjut &rarr;</a>
       </div>
     </li>
     <li class="ocard">
@@ -339,10 +339,103 @@ $partners = array(
       <div class="obody">
         <h3 data-ms="Upah Virtual Accountant Bertauliah" data-en="Hire a Certified Virtual Accountant">Upah Virtual Accountant Bertauliah</h3>
         <p data-ms="Sokongan untuk memantau rekod, laporan bulanan dan peringatan akaun serta cukai bagi pihak anda." data-en="Support to keep watch of your records, monthly reports and account and tax reminders on your behalf.">Sokongan untuk memantau rekod, laporan bulanan dan peringatan akaun serta cukai bagi pihak anda.</p>
-        <a class="olink" href="<?php echo esc_url( home_url( '/virtual-accountant/' ) ); ?>" data-ms="Ketahui Lanjut &rarr;" data-en="Learn More &rarr;">Ketahui Lanjut &rarr;</a>
+        <a class="olink" href="#pakej-akauntan" aria-haspopup="dialog" data-ms="Ketahui Lanjut &rarr;" data-en="Learn More &rarr;">Ketahui Lanjut &rarr;</a>
       </div>
     </li>
   </ul>
+<?php // Pop-up pakej ejen cukai: dibuka oleh "Ketahui Lanjut" pada kad Upah Ejen Cukai. Harga di sini sentiasa dipaparkan (tidak ikut tetapan sembunyi harga).
+$rk_wa = resitku_whatsapp_number();
+$rk_pakej = array(
+	array(
+		'id' => 'b', 'tag' => array( 'Ada bisnes', 'Business owner' ),
+		'name' => array( 'Hantar Borang B', 'File Form B' ), 'from' => array( 'Bermula', 'From' ), 'price' => 'RM600',
+		'what' => array( 'Borang B ialah borang cukai pendapatan LHDN untuk individu yang menjalankan perniagaan, sama ada milikan tunggal atau perkongsian.', 'Form B is the LHDN income tax return for individuals who run a business, either as a sole proprietor or in a partnership.' ),
+		'pts' => array(
+			array( 'Untuk peniaga, freelancer dan pemilik bisnes berdaftar', 'For traders, freelancers and registered business owners' ),
+			array( 'Pendapatan bisnes dan pendapatan lain dalam satu borang', 'Business income and other income in one form' ),
+			array( 'Tarikh akhir: 30 Jun setiap tahun', 'Deadline: 30 June each year' ),
+		),
+		'wa' => array( 'Hai Resitku, saya berminat dengan pakej Hantar Borang B (bermula RM600).', 'Hi Resitku, I am interested in the File Form B package (from RM600).' ),
+	),
+	array(
+		'id' => 'be', 'tag' => array( 'Tiada bisnes', 'No business' ),
+		'name' => array( 'Hantar Borang BE', 'File Form BE' ), 'from' => array( '', '' ), 'price' => 'RM300',
+		'what' => array( 'Borang BE ialah borang cukai pendapatan LHDN untuk individu yang tiada pendapatan perniagaan, contohnya pekerja makan gaji.', 'Form BE is the LHDN income tax return for individuals with no business income, such as salaried employees.' ),
+		'pts' => array(
+			array( 'Untuk pekerja bergaji, termasuk pendapatan sewa atau dividen', 'For salaried employees, including rental or dividend income' ),
+			array( 'Kami bantu semak pelepasan cukai yang boleh dituntut', 'We help check the tax reliefs you can claim' ),
+			array( 'Tarikh akhir: 30 April setiap tahun', 'Deadline: 30 April each year' ),
+		),
+		'wa' => array( 'Hai Resitku, saya berminat dengan pakej Hantar Borang BE (RM300).', 'Hi Resitku, I am interested in the File Form BE package (RM300).' ),
+	),
+);
+$rk_ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+?>
+  <dialog class="pakej" id="pakej-cukai" aria-labelledby="pakej-h">
+    <div class="pakej-in">
+      <button type="button" class="pakej-x" aria-label="Tutup" data-en-aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow" data-ms="Ejen Cukai Berlesen" data-en="Licensed Tax Agent">Ejen Cukai Berlesen</p>
+      <h3 id="pakej-h" data-ms="Pilih pakej <em>hantar borang cukai</em>" data-en="Choose your <em>tax filing</em> package">Pilih pakej <em>hantar borang cukai</em></h3>
+      <p class="pakej-intro" data-ms="Ejen cukai berlesen rakan kami sediakan dan hantar borang cukai pendapatan anda kepada LHDN. Pilih ikut jenis pendapatan anda." data-en="Our partner licensed tax agents prepare and file your income tax return with LHDN. Choose based on your type of income.">Ejen cukai berlesen rakan kami sediakan dan hantar borang cukai pendapatan anda kepada LHDN. Pilih ikut jenis pendapatan anda.</p>
+      <div class="pakej-grid">
+      <?php foreach ( $rk_pakej as $k ) : $u = 'https://wa.me/' . $rk_wa . '?text='; ?>
+        <article class="pplan pplan-<?php echo esc_attr( $k['id'] ); ?>">
+          <span class="pplan-tag" data-ms="<?php echo esc_attr( $k['tag'][0] ); ?>" data-en="<?php echo esc_attr( $k['tag'][1] ); ?>"><?php echo esc_html( $k['tag'][0] ); ?></span>
+          <h4 data-ms="<?php echo esc_attr( $k['name'][0] ); ?>" data-en="<?php echo esc_attr( $k['name'][1] ); ?>"><?php echo esc_html( $k['name'][0] ); ?></h4>
+          <p class="pplan-price"><?php if ( $k['from'][0] ) : ?><small data-ms="<?php echo esc_attr( $k['from'][0] ); ?>" data-en="<?php echo esc_attr( $k['from'][1] ); ?>"><?php echo esc_html( $k['from'][0] ); ?></small> <?php endif; ?><b><?php echo esc_html( $k['price'] ); ?></b></p>
+          <p class="pplan-what" data-ms="<?php echo esc_attr( $k['what'][0] ); ?>" data-en="<?php echo esc_attr( $k['what'][1] ); ?>"><?php echo esc_html( $k['what'][0] ); ?></p>
+          <ul>
+          <?php foreach ( $k['pts'] as $pt ) : ?>
+            <li><?php echo $rk_ok; ?><span data-ms="<?php echo esc_attr( $pt[0] ); ?>" data-en="<?php echo esc_attr( $pt[1] ); ?>"><?php echo esc_html( $pt[0] ); ?></span></li>
+          <?php endforeach; ?>
+          </ul>
+          <a class="pplan-cta" href="<?php echo esc_url( $u . rawurlencode( $k['wa'][0] ) ); ?>" data-href-ms="<?php echo esc_url( $u . rawurlencode( $k['wa'][0] ) ); ?>" data-href-en="<?php echo esc_url( $u . rawurlencode( $k['wa'][1] ) ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.5-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg><span data-ms="Pilih Pakej Ini" data-en="Choose This Package">Pilih Pakej Ini</span></a>
+        </article>
+      <?php endforeach; ?>
+      </div>
+      <p class="pakej-note" data-ms="Tak pasti borang mana satu? WhatsApp kami dan kami bantu semak. Harga Borang B bergantung pada saiz dan kerumitan rekod bisnes anda." data-en="Not sure which form? WhatsApp us and we will help you check. Form B pricing depends on the size and complexity of your business records.">Tak pasti borang mana satu? WhatsApp kami dan kami bantu semak. Harga Borang B bergantung pada saiz dan kerumitan rekod bisnes anda.</p>
+    </div>
+  </dialog>
+<?php // Pop-up pakej Virtual Accountant: dibuka oleh "Ketahui Lanjut" pada kad Upah Virtual Accountant. Item berkaitan cukai sengaja tidak dimasukkan.
+$rk_va = array(
+	array( 'id' => 'starter',  'name' => 'Starter',  'price' => '699',   'limit' => '50K',  'f' => array(
+		array( 'Akaun tahunan', 'Annual accounts' ), array( 'Untung rugi + kunci kira‑kira', 'P&L + balance sheet' ), array( 'Resitku (Freemium)', 'Resitku (Freemium)' ),
+		array( '1 kali konsultasi', '1 consultation' ), array( 'Review rekod tahunan', 'Annual record review' ), array( 'Sokongan asas', 'Basic support' ) ) ),
+	array( 'id' => 'basic',    'name' => 'Basic',    'price' => '999',   'limit' => '100K', 'f' => array(
+		array( 'Akaun tahunan', 'Annual accounts' ), array( 'Untung rugi + kunci kira‑kira', 'P&L + balance sheet' ), array( 'Penyesuaian bank', 'Bank reconciliation' ), array( 'Lejar penuh', 'Full ledger' ), array( 'Resitku (Freemium)', 'Resitku (Freemium)' ),
+		array( '2 kali konsultasi', '2 consultations' ), array( 'Review rekod tahunan', 'Annual record review' ), array( 'Sokongan asas', 'Basic support' ) ) ),
+	array( 'id' => 'standard', 'name' => 'Standard', 'price' => '1,399', 'limit' => '300K', 'f' => array(
+		array( 'Akaun tahunan', 'Annual accounts' ), array( 'Untung rugi + kunci kira‑kira', 'P&L + balance sheet' ), array( 'Penyesuaian bank', 'Bank reconciliation' ), array( 'Lejar penuh', 'Full ledger' ), array( 'Resitku (Premium)', 'Resitku (Premium)' ),
+		array( '3 kali konsultasi', '3 consultations' ), array( 'Review rekod setiap 6 bulan', 'Record review every 6 months' ), array( 'Sokongan WhatsApp', 'WhatsApp support' ) ) ),
+	array( 'id' => 'advance',  'name' => 'Advance',  'price' => '1,899', 'limit' => '500K', 'f' => array(
+		array( 'Akaun tahunan', 'Annual accounts' ), array( 'Untung rugi + kunci kira‑kira', 'P&L + balance sheet' ), array( 'Penyesuaian bank', 'Bank reconciliation' ), array( 'Lejar penuh', 'Full ledger' ), array( 'Resitku (Premium)', 'Resitku (Premium)' ),
+		array( 'Konsultasi tanpa had', 'Unlimited consultations' ), array( 'Review rekod', 'Record review' ), array( 'Sokongan keutamaan', 'Priority support' ) ) ),
+);
+?>
+  <dialog class="pakej pakej--va" id="pakej-akauntan" aria-labelledby="pakej-va-h">
+    <div class="pakej-in">
+      <button type="button" class="pakej-x" aria-label="Tutup" data-en-aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow" data-ms="Virtual Accountant Bertauliah" data-en="Certified Virtual Accountant">Virtual Accountant Bertauliah</p>
+      <h3 id="pakej-va-h" data-ms="Akauntan sendiri, <em>bayaran mampu milik</em>" data-en="Your own accountant, <em>at an affordable fee</em>">Akauntan sendiri, <em>bayaran mampu milik</em></h3>
+      <p class="pakej-intro" data-ms="Akauntan bertauliah rakan kami sediakan akaun tahunan dan pantau rekod bisnes anda. Pilih pakej ikut had jualan tahunan bisnes anda." data-en="Our partner certified accountants prepare your annual accounts and keep watch of your business records. Choose a package based on your annual sales.">Akauntan bertauliah rakan kami sediakan akaun tahunan dan pantau rekod bisnes anda. Pilih pakej ikut had jualan tahunan bisnes anda.</p>
+      <div class="pakej-grid pakej-grid--4">
+      <?php foreach ( $rk_va as $k ) : $u = 'https://wa.me/' . $rk_wa . '?text='; $m = array( 'Hai Resitku, saya berminat dengan pakej Virtual Accountant ' . $k['name'] . ' (RM' . $k['price'] . ').', 'Hi Resitku, I am interested in the Virtual Accountant ' . $k['name'] . ' package (RM' . $k['price'] . ').' ); ?>
+        <article class="pplan vplan vplan-<?php echo esc_attr( $k['id'] ); ?>">
+          <h4><?php echo esc_html( $k['name'] ); ?></h4>
+          <p class="pplan-price"><small>RM</small><b><?php echo esc_html( $k['price'] ); ?></b></p>
+          <p class="vplan-limit"><span data-ms="Had jualan tahunan" data-en="Annual sales limit">Had jualan tahunan</span> <b>RM<?php echo esc_html( $k['limit'] ); ?></b></p>
+          <ul>
+          <?php foreach ( $k['f'] as $pt ) : ?>
+            <li><?php echo $rk_ok; ?><span data-ms="<?php echo esc_attr( $pt[0] ); ?>" data-en="<?php echo esc_attr( $pt[1] ); ?>"><?php echo esc_html( $pt[0] ); ?></span></li>
+          <?php endforeach; ?>
+          </ul>
+          <a class="pplan-cta" href="<?php echo esc_url( $u . rawurlencode( $m[0] ) ); ?>" data-href-ms="<?php echo esc_url( $u . rawurlencode( $m[0] ) ); ?>" data-href-en="<?php echo esc_url( $u . rawurlencode( $m[1] ) ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.5-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg><span data-ms="Pilih <?php echo esc_attr( $k['name'] ); ?>" data-en="Choose <?php echo esc_attr( $k['name'] ); ?>">Pilih <?php echo esc_html( $k['name'] ); ?></span></a>
+        </article>
+      <?php endforeach; ?>
+      </div>
+      <p class="pakej-note" data-ms="Tak pasti pakej mana sesuai? WhatsApp kami dan kami bantu pilih ikut saiz bisnes anda." data-en="Not sure which package fits? WhatsApp us and we will help you choose based on your business size.">Tak pasti pakej mana sesuai? WhatsApp kami dan kami bantu pilih ikut saiz bisnes anda.</p>
+    </div>
+  </dialog>
 </section>
 
 <?php
@@ -529,6 +622,7 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#D4FF3F"/><path fill="#11151c" d="M12 37l7-24h7l-7 24zM24 37l7-24h7l-7 24z"/><path fill="#D4FF3F" d="M29 20l3-3 3 3-3 3z"/></svg>
     <span><small data-ms="Dah cuba Gerak Luu? Produk terbaharu kami" data-en="Tried Gerak Luu yet? Our newest product">Dah cuba Gerak Luu? Produk terbaharu kami</small><b>Gerak Luu</b><span data-ms="Navigasi untuk jalan Malaysia" data-en="Navigation for Malaysian roads">Navigasi untuk jalan Malaysia</span></span>
     <i aria-hidden="true">gerakluu.com &rarr;</i>
+    <small class="cad-credit" aria-hidden="true">Imej peta &copy; Google</small>
   </a>
 </section>
 
@@ -665,6 +759,16 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
   addEventListener('resize', init);
   addEventListener('load', init);
 })();
+(function () { // pop-up pakej (ejen cukai, virtual accountant): pautan a[href="#pakej-..."] buka <dialog> sama id; tutup dengan X, Esc (asli) atau klik di luar
+  document.querySelectorAll('a[href^="#pakej-"]').forEach(function (opener) {
+    var dlg = document.getElementById(opener.getAttribute('href').slice(1));
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    opener.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); document.documentElement.classList.add('pakej-open'); });
+    dlg.querySelector('.pakej-x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('pakej-open'); opener.focus(); });
+  });
+})();
 (function () { // masalah aktif ikut scroll
   var list = document.querySelector('.steps');
   if (!list) return;
@@ -674,9 +778,9 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
     ticking = false;
     var mid = innerHeight / 2, best = 0, d = Infinity, all = false;
     if (matchMedia('(min-width:901px)').matches) { // desktop: bahagian dipaku, resit aktif ikut kemajuan scroll dalam section
-      var sr = list.closest('.problem').getBoundingClientRect(), raw = -sr.top / Math.max(1, sr.height - innerHeight), pr = Math.max(0, Math.min(.999, raw));
-      best = Math.floor(pr * steps.length);
-      all = raw >= .94; // semua masalah ditanda ✓ sebelum resit terbang ke penyelesaian
+      var sr = list.closest('.problem').getBoundingClientRect(), raw = -sr.top / Math.max(1, sr.height - innerHeight), pr = Math.max(0, Math.min(.999, raw / .75));
+      best = Math.floor(pr * steps.length); // kad bergilir dalam 75% pertama; baki = ruang rehat sebelum gelembung kuning
+      all = raw >= .8; // semua masalah ditanda ✓ sebelum resit terbang ke penyelesaian
     } else steps.forEach(function (s, i) { var r = s.getBoundingClientRect(), dd = Math.abs(r.top + r.height / 2 - mid); if (dd < d) { d = dd; best = i; } });
     steps.forEach(function (s, i) { s.classList.toggle('on', i === best); s.classList.toggle('done', all || i < best); });
   }
@@ -689,7 +793,7 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
   var ticking = false;
   function update() {
     ticking = false;
-    var r = sec.getBoundingClientRect(), n = Math.max(0, Math.min(1, (innerHeight - r.bottom) / (innerHeight * .45)));
+    var r = sec.getBoundingClientRect(), n = Math.max(0, Math.min(1, (innerHeight - r.bottom - innerHeight * .2) / (innerHeight * .45))); // tunggu 20% skrin dulu, beri ruang pada kad
     flood.style.setProperty('--f', (n * n * (3 - 2 * n)).toFixed(3));
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

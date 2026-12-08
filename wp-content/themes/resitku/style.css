@@ -125,7 +125,7 @@ Text Domain: resitku
   h1 { margin-top: 22px; font-weight: 800; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.1; letter-spacing: -.025em; }
   h1, h1 em { text-wrap: balance; }
   /* "Snap & Upload Je": kotak hitam + teks kuning (sama gaya tajuk Cara Guna), tersingkap dari kiri, kilau menyapu, bintang berkelip */
-  h1 em { position: relative; display: block; width: fit-content; max-width: 100%; margin-top: .12em; padding: .06em .32em .14em; font-family: var(--font-head); font-weight: 800; font-size: .86em; line-height: 1.25; letter-spacing: -.02em; font-style: normal; color: var(--yellow); text-shadow: 0 0 18px rgba(255,200,0,.45); border-radius: 14px; background: linear-gradient(105deg, transparent 42%, rgba(255,216,77,.38) 50%, transparent 58%) 130% 0 / 250% 100% no-repeat, #111; box-shadow: 0 14px 30px -10px rgba(17,17,17,.45), 0 0 0 2px rgba(255,200,0,.25); animation: em-wipe .9s .3s cubic-bezier(.3,.7,.2,1) both, em-sheen 4.5s 1.4s ease-in-out infinite; }
+  h1 em { position: relative; display: block; width: fit-content; max-width: 100%; margin-top: .34em; padding: .06em .32em .14em; font-family: var(--font-head); font-weight: 800; font-size: .86em; line-height: 1.25; letter-spacing: -.02em; font-style: normal; color: var(--yellow); text-shadow: 0 0 18px rgba(255,200,0,.45); border-radius: 14px; background: linear-gradient(105deg, transparent 42%, rgba(255,216,77,.38) 50%, transparent 58%) 130% 0 / 250% 100% no-repeat, #111; box-shadow: 0 14px 30px -10px rgba(17,17,17,.45), 0 0 0 2px rgba(255,200,0,.25); animation: em-wipe .9s .3s cubic-bezier(.3,.7,.2,1) both, em-sheen 4.5s 1.4s ease-in-out infinite; }
   h1 em::before, h1 em::after { content: ""; position: absolute; width: .5em; height: .5em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z' fill='%23FFC800'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; animation: em-twinkle 2.6s 1.4s ease-in-out infinite; }
   h1 em::before { right: -.22em; top: -.28em; }
   h1 em::after { left: -.18em; bottom: -.2em; width: .34em; height: .34em; animation-delay: 2.7s; }
@@ -487,7 +487,7 @@ Text Domain: resitku
     background: radial-gradient(ellipse 52% 46% at 20% 100%, rgba(250,249,239,.9), rgba(250,249,239,.55) 55%, transparent 100%), linear-gradient(90deg, rgba(250,249,239,.5) 0%, rgba(250,249,239,.42) 38%, rgba(250,249,239,.12) 66%, rgba(250,249,239,.03) 100%), url(assets/demo-bg.webp) center / cover no-repeat;
     -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
   @media (max-width: 900px) { .demo-stick::before { background: linear-gradient(rgba(250,249,239,.9), rgba(250,249,239,.78)), url(assets/demo-bg.webp) center / cover no-repeat; } }
-  .demo-fx { --lw: min(860px, 82vw, calc((100svh - 400px) * 1.47)); position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding-top: 120px; z-index: 1; pointer-events: none; display: grid; place-content: center; justify-items: center; }
+  .demo-fx { --lw: min(860px, 82vw, calc((100svh - 432px) * 1.47)); position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding-top: 120px; z-index: 1; pointer-events: none; display: grid; place-content: center; justify-items: center; }
   /* Keep entry movement separate from the floating device and its floor shadow. */
   .demo { height: 1407vh; }
   /* bulatan kuning membesar dari belakang laptop (--f) sehingga memenuhi skrin; jejari maksimum melebihi jarak ke sudut terjauh */
@@ -637,7 +637,7 @@ Text Domain: resitku
   .biz { padding-top: clamp(56px, 8vw, 110px); }
   .biz h2 { margin-top: 0; }
   .demo-cap { opacity: calc(var(--r, 0) * (1 - var(--b, 0) * 1.6)); }
-  .biz-hero { position: absolute; left: 0; right: 0; top: 104px; z-index: 2; padding: 0 24px; text-align: center; pointer-events: none; opacity: calc(var(--b, 0) * (1 - var(--m, 0) * 1.6)); transform: translateY(calc((1 - var(--b, 0)) * 40px)) scale(calc(.86 + var(--b, 0) * .14)); filter: blur(calc((1 - var(--b, 0)) * 14px)); }
+  .biz-hero { position: absolute; left: 0; right: 0; top: 120px; z-index: 2; padding: 0 24px; text-align: center; pointer-events: none; opacity: calc(var(--b, 0) * (1 - var(--m, 0) * 1.6)); transform: translateY(calc((1 - var(--b, 0)) * 40px)) scale(calc(.86 + var(--b, 0) * .14)); filter: blur(calc((1 - var(--b, 0)) * 14px)); }
   .biz-hero .biz-mark { margin-top: 12px; font-size: clamp(44px, 7vw, 100px); }
   .biz-hero-t { margin-top: 12px; font: 700 clamp(16px, 1.8vw, 22px) var(--font-head); color: #111; text-wrap: balance; }
   .biz-on .biz-new .sp { animation: biz-spark 1s cubic-bezier(.2,.7,.3,1) .15s; }
@@ -654,7 +654,11 @@ Text Domain: resitku
   .biz-pop.p1 { left: -8%; top: 12%; } .biz-pop.p2 { right: -9%; top: 42%; animation-delay: -1.5s; } .biz-pop.p3 { left: -3%; bottom: 8%; animation-delay: -3s; }
   @keyframes biz-bob { 50% { translate: 0 -8px; } }
   @media (max-width: 700px) { .biz-pops { display: none; } } /* kad tak muat pada telefon */
-  @media (max-width: 560px) { .biz-hero { top: 92px; } }
+  /* pil BARU tak terlindung di bawah nav, termasuk bila admin bar WordPress ada (log masuk) */
+  body.admin-bar .biz-hero { top: 152px; }
+  body.admin-bar .demo-fx { --lw: min(860px, 82vw, calc((100svh - 496px) * 1.47)); }
+  @media (max-width: 782px) { body.admin-bar .biz-hero { top: 166px; } }
+  @media (max-width: 560px) { .biz-hero { top: 104px; } body.admin-bar .biz-hero { top: 150px; } }
 
   /* Tour Resitku Biz: kuning bersambung dari .biz; laptop sticky, skrin bertukar mengikut scroll (kelas .on diset JS) */
   .biz { padding-bottom: 56px; }
@@ -716,7 +720,7 @@ Text Domain: resitku
   @media (prefers-reduced-motion: reduce) { .tbody, .tour-laptop .biz-laptop-screen img, .tnum, .tbtn { transition: none; } .tour-laptop .biz-laptop-screen img { transform: none; } }
 
   /* Apa Yang Kami Tawarkan (selepas Resitku Biz) */
-  .offer { position: relative; z-index: 3; padding: 100px 24px; background: #fff; }
+  .offer { position: relative; z-index: 3; padding: 100px 24px 150px; background: #fff; } /* bawah lebih: .testi naik 64px (--lap) dengan tepi gerigi, beri jarak dari kad */
   .offer h2 { text-align: center; font-weight: 700; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -.02em; }
   .offer h2 em { font-style: normal; color: #8a6a00; }
   .offer-grid { list-style: none; width: min(1160px, 100%); margin: 48px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -724,6 +728,56 @@ Text Domain: resitku
   .ocard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(120,80,0,.15); }
   .oimg { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; background: radial-gradient(circle at 30% 25%, #FFE680, #FFC800 70%); } /* petak supaya poster 1:1 tak terpotong */
   .oimg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* kad pertama: kandungan poster diturunkan sedikit (--oshift); ruang di atas diisi bahagian atas poster yang sama supaya warna bersambung */
+  .offer-grid .ocard:first-child .oimg { --oshift: 6%; overflow: hidden; background: #0b2349 url(assets/sistem-perakaunan-percuma.webp) center top / 100% auto no-repeat; }
+  .offer-grid .ocard:first-child .oimg img { transform: translateY(var(--oshift)); }
+  /* Pop-up pakej ejen cukai (dialog asli) */
+  html.pakej-open { overflow: hidden; }
+  .pakej { width: min(860px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(40,30,0,.45); overflow: auto; overscroll-behavior: contain; }
+  .pakej::backdrop { background: rgba(20,16,4,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .pakej[open] { animation: pakej-in .28s cubic-bezier(.22,1,.36,1); }
+  @keyframes pakej-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+  .pakej-in { position: relative; padding: clamp(28px, 4vw, 44px); text-align: center; }
+  .pakej-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #F3ECD2; cursor: pointer; }
+  .pakej-x:hover, .pakej-x:focus-visible { background: var(--yellow); outline: none; }
+  .pakej-x svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+  .pakej .eyebrow { font: 800 13px var(--font-head); letter-spacing: .2em; text-transform: uppercase; color: #8a6a00; }
+  .pakej h3 { margin-top: 10px; font: 800 clamp(24px, 3vw, 34px)/1.15 var(--font-head); letter-spacing: -.02em; }
+  .pakej h3 em { font-style: normal; color: #A87300; }
+  .pakej-intro { max-width: 560px; margin: 12px auto 0; font-size: 16px; line-height: 1.6; color: #5c5744; }
+  .pakej-grid { margin-top: 26px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; text-align: left; }
+  .pplan { display: flex; flex-direction: column; padding: 24px 22px 22px; border-radius: 22px; background: #fff; border: 1px solid #ECE3C0; box-shadow: 0 10px 30px rgba(120,80,0,.08); }
+  .pplan-b { border: 2px solid var(--yellow); }
+  .pplan-tag { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: #FFF3C4; color: #7E5300; font: 800 11.5px var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+  .pplan h4 { margin-top: 12px; font: 800 22px/1.2 var(--font-head); }
+  .pplan-price { margin-top: 6px; font-family: var(--font-head); color: var(--ink); }
+  .pplan-price small { font-size: 14px; font-weight: 700; color: #7a7560; }
+  .pplan-price b { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .pplan-what { margin-top: 10px; font-size: 15px; line-height: 1.55; color: #3b3829; }
+  .pplan ul { list-style: none; margin: 14px 0 20px; padding: 0; display: grid; gap: 8px; }
+  .pplan li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.45; color: #5c5744; }
+  .pplan li svg { width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: #A87300; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .pplan-cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 18px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 15.5px var(--font-head); text-decoration: none; transition: background .2s, transform .2s; }
+  .pplan-cta:hover, .pplan-cta:focus-visible { background: var(--yellow-soft); transform: translateY(-1px); outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pplan-cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .pakej-note { max-width: 600px; margin: 20px auto 0; font-size: 14px; line-height: 1.55; color: #7a7560; }
+  /* pakej Virtual Accountant: 4 pelan, warna peringkat halus di bahagian atas kad */
+  .pakej--va { width: min(1180px, calc(100% - 32px)); }
+  .pakej-grid--4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .vplan { --tier: #8d8a7c; position: relative; overflow: hidden; padding-top: 28px; text-align: center; }
+  .vplan::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--tier); }
+  .vplan-basic { --tier: #E0A800; } .vplan-standard { --tier: #A87300; } .vplan-advance { --tier: #1c1c1c; }
+  .vplan-standard { border: 2px solid var(--yellow); }
+  .vplan h4 { margin-top: 0; font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: #7E5300; }
+  .vplan .pplan-price { margin-top: 8px; }
+  .vplan .pplan-price small { margin-right: 3px; font-size: 16px; color: var(--ink); vertical-align: 12px; }
+  .vplan-limit { margin-top: 10px; padding: 8px 10px; border-radius: 14px; background: #FFF3C4; font: 700 12.5px/1.3 var(--font-head); color: #7E5300; }
+  .vplan-limit b { display: block; margin-top: 2px; font-size: 18px; color: var(--ink); }
+  .vplan ul { text-align: left; }
+  .vplan li { font-size: 14px; }
+  @media (max-width: 1040px) { .pakej-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .pakej { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; } .pakej-grid, .pakej-grid--4 { grid-template-columns: 1fr; } .pakej-in { padding: 64px 18px 22px; } }
+  @media (prefers-reduced-motion: reduce) { .pakej[open] { animation: none; } }
   .oimg svg { width: 38%; max-width: 150px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .otag { position: absolute; top: 16px; left: 16px; padding: 6px 14px; border-radius: 999px; background: #fff; font: 800 13px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: #7E5300; }
   .obody { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 26px 30px; }
@@ -731,7 +785,7 @@ Text Domain: resitku
   .obody p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: #3b3829; }
   .olink { margin-top: auto; padding-top: 22px; font: 700 16px var(--font-head); color: #8a6a00; text-decoration: underline; text-underline-offset: 4px; }
   .olink:hover, .olink:focus-visible { color: var(--ink); outline: none; }
-  @media (max-width: 900px) { .offer-grid { grid-template-columns: 1fr; max-width: 460px; } .offer { padding: 70px 20px; } }
+  @media (max-width: 900px) { .offer-grid { grid-template-columns: 1fr; max-width: 460px; } .offer { padding: 70px 20px 120px; } }
 
   /* Harga: dua pelan berbentuk resit (tepi bawah bergerigi); Resitku Biz gelap dengan cop promosi */
   .pt-stack { position: relative; z-index: 3; }
@@ -894,7 +948,8 @@ Text Domain: resitku
   @media (max-width: 860px) { .ccta { flex-direction: column; align-items: flex-start; margin-top: 48px; } }
   /* kad produk baharu Appvolusi (Gerak Luu): gaya sama seperti .csoc dan butang hitam di bahagian komuniti */
   /* lebar sama seperti .ccta; latar peta gaya Google Maps (SVG), kabur ke krim di kiri untuk teks dan ke kuning di kanan */
-  .cad { width: min(1160px, 100%); margin: 40px auto 0; display: flex; align-items: center; gap: 20px; padding: clamp(20px, 3vw, 32px); border: 2px solid var(--ink); border-radius: 24px; background: linear-gradient(90deg, rgba(255,252,243,.94) 0%, rgba(255,252,243,.8) 38%, rgba(255,200,0,0) 62%, rgba(255,200,0,.95) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 200' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='1160' height='200' fill='%23F3EFE6'/%3E%3Cpath d='M0 150C120 120 200 190 330 170V200H0Z' fill='%23AADAFF'/%3E%3Crect x='420' y='20' width='130' height='70' rx='8' fill='%23C8E6C9'/%3E%3Crect x='760' y='110' width='110' height='70' rx='8' fill='%23C8E6C9'/%3E%3Cg stroke='%23fff' stroke-width='9' fill='none'%3E%3Cpath d='M0 60H1160M0 130H1160M180 0V200M470 0V200M690 0V200M930 0V200M1090 0V200'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='4' fill='none'%3E%3Cpath d='M0 100H1160M60 0V200M320 0V200M580 0V200M820 0V200M1010 0V200'/%3E%3C/g%3E%3Cpath d='M0 190L420 100L760 70L1160 10' stroke='%23F9D77E' stroke-width='12' fill='none'/%3E%3Cpath d='M0 190L420 100L760 70L1160 10' stroke='%23E9B949' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / cover, var(--paper); color: var(--ink); box-shadow: 0 18px 40px rgba(120,80,0,.22); transition: transform .2s; }
+  .cad { width: min(1160px, 100%); margin: 40px auto 0; display: flex; align-items: center; gap: 20px; padding: clamp(20px, 3vw, 32px); border: 2px solid var(--ink); border-radius: 24px; background: linear-gradient(90deg, rgba(255,252,243,.94) 0%, rgba(255,252,243,.82) 38%, rgba(255,252,243,.22) 62%, rgba(255,200,0,.95) 100%), url(assets/gerakluu-map.webp) center 40% / cover no-repeat, var(--paper); color: var(--ink); box-shadow: 0 18px 40px rgba(120,80,0,.22); transition: transform .2s; }
+  .cad .cad-credit { position: absolute; z-index: 2; right: 14px; bottom: 6px; font: 500 10px var(--font); color: rgba(17,17,17,.55); pointer-events: none; } /* atribusi imej peta */
   .cad > svg { flex: none; width: 68px; height: 68px; }
   .cad span { display: grid; font-size: 17px; line-height: 1.4; color: #3b3829; }
   .cad small { font-size: 14px; font-weight: 700; color: #5c4400; }
@@ -907,6 +962,7 @@ Text Domain: resitku
   .cad:hover i { background: #000; }
   .cad:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   @media (max-width: 520px) { .cad i { display: none; } }
+  @media (max-width: 640px) { .cad { background-image: linear-gradient(90deg, rgba(255,252,243,.95) 0%, rgba(255,252,243,.88) 62%, rgba(255,200,0,.9) 100%), url(assets/gerakluu-map.webp); } .cad .cad-credit { top: 5px; bottom: auto; right: 12px; } } /* telefon: teks menutup hampir seluruh kad, jadi peta dilembutkan lagi */
   @media (prefers-reduced-motion: reduce) { .cad { transition: none; } .cad::after { animation: none; display: none; } }
   .cpics { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; height: clamp(300px, 36vw, 500px); }
   .crow--rev .cpics { grid-template-columns: 1fr; }
