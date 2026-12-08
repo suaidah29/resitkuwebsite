@@ -487,7 +487,7 @@ Text Domain: resitku
     background: radial-gradient(ellipse 52% 46% at 20% 100%, rgba(250,249,239,.9), rgba(250,249,239,.55) 55%, transparent 100%), linear-gradient(90deg, rgba(250,249,239,.5) 0%, rgba(250,249,239,.42) 38%, rgba(250,249,239,.12) 66%, rgba(250,249,239,.03) 100%), url(assets/demo-bg.webp) center / cover no-repeat;
     -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
   @media (max-width: 900px) { .demo-stick::before { background: linear-gradient(rgba(250,249,239,.9), rgba(250,249,239,.78)), url(assets/demo-bg.webp) center / cover no-repeat; } }
-  .demo-fx { --lw: min(860px, 82vw, calc((100svh - 400px) * 1.47)); position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding-top: 120px; z-index: 1; pointer-events: none; display: grid; place-content: center; justify-items: center; }
+  .demo-fx { --lw: min(860px, 82vw, calc((100svh - 432px) * 1.47)); position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding-top: 120px; z-index: 1; pointer-events: none; display: grid; place-content: center; justify-items: center; }
   /* Keep entry movement separate from the floating device and its floor shadow. */
   .demo { height: 1407vh; }
   /* bulatan kuning membesar dari belakang laptop (--f) sehingga memenuhi skrin; jejari maksimum melebihi jarak ke sudut terjauh */
@@ -637,7 +637,7 @@ Text Domain: resitku
   .biz { padding-top: clamp(56px, 8vw, 110px); }
   .biz h2 { margin-top: 0; }
   .demo-cap { opacity: calc(var(--r, 0) * (1 - var(--b, 0) * 1.6)); }
-  .biz-hero { position: absolute; left: 0; right: 0; top: 104px; z-index: 2; padding: 0 24px; text-align: center; pointer-events: none; opacity: calc(var(--b, 0) * (1 - var(--m, 0) * 1.6)); transform: translateY(calc((1 - var(--b, 0)) * 40px)) scale(calc(.86 + var(--b, 0) * .14)); filter: blur(calc((1 - var(--b, 0)) * 14px)); }
+  .biz-hero { position: absolute; left: 0; right: 0; top: 120px; z-index: 2; padding: 0 24px; text-align: center; pointer-events: none; opacity: calc(var(--b, 0) * (1 - var(--m, 0) * 1.6)); transform: translateY(calc((1 - var(--b, 0)) * 40px)) scale(calc(.86 + var(--b, 0) * .14)); filter: blur(calc((1 - var(--b, 0)) * 14px)); }
   .biz-hero .biz-mark { margin-top: 12px; font-size: clamp(44px, 7vw, 100px); }
   .biz-hero-t { margin-top: 12px; font: 700 clamp(16px, 1.8vw, 22px) var(--font-head); color: #111; text-wrap: balance; }
   .biz-on .biz-new .sp { animation: biz-spark 1s cubic-bezier(.2,.7,.3,1) .15s; }
@@ -654,7 +654,11 @@ Text Domain: resitku
   .biz-pop.p1 { left: -8%; top: 12%; } .biz-pop.p2 { right: -9%; top: 42%; animation-delay: -1.5s; } .biz-pop.p3 { left: -3%; bottom: 8%; animation-delay: -3s; }
   @keyframes biz-bob { 50% { translate: 0 -8px; } }
   @media (max-width: 700px) { .biz-pops { display: none; } } /* kad tak muat pada telefon */
-  @media (max-width: 560px) { .biz-hero { top: 92px; } }
+  /* pil BARU tak terlindung di bawah nav, termasuk bila admin bar WordPress ada (log masuk) */
+  body.admin-bar .biz-hero { top: 152px; }
+  body.admin-bar .demo-fx { --lw: min(860px, 82vw, calc((100svh - 496px) * 1.47)); }
+  @media (max-width: 782px) { body.admin-bar .biz-hero { top: 166px; } }
+  @media (max-width: 560px) { .biz-hero { top: 104px; } body.admin-bar .biz-hero { top: 150px; } }
 
   /* Tour Resitku Biz: kuning bersambung dari .biz; laptop sticky, skrin bertukar mengikut scroll (kelas .on diset JS) */
   .biz { padding-bottom: 56px; }
