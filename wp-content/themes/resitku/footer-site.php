@@ -18,7 +18,6 @@
           <li><a href="<?php echo esc_url( home_url( '/#ciri' ) ); ?>" data-ms="Ciri" data-en="Features">Ciri</a></li>
           <li><a href="<?php echo esc_url( home_url( '/#cara-guna' ) ); ?>" data-ms="Cara Guna" data-en="How It Works">Cara Guna</a></li>
           <li><a href="<?php echo esc_url( home_url( '/#resitku-biz' ) ); ?>">Resitku Biz</a></li>
-          <li><a href="<?php echo esc_url( home_url( '/#harga' ) ); ?>" data-ms="Harga" data-en="Pricing">Harga</a></li>
           <li><a href="<?php echo esc_url( home_url( '/#faq' ) ); ?>" data-ms="Soalan Lazim" data-en="FAQ">Soalan Lazim</a></li>
         </ul>
       </div>

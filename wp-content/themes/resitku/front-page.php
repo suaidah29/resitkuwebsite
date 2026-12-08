@@ -27,7 +27,7 @@
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <a class="btn btn-outline" href="<?php echo esc_url( get_theme_mod( 'resitku_login_url', home_url( '/hubungi' ) ) ); ?>" data-ms="Log Masuk" data-en="Log In">Log Masuk</a>
-      <a class="btn btn-yellow" href="#harga"><span data-ms="Mulakan" data-en="Get Started">Mulakan</span>
+      <a class="btn btn-yellow" href="#harga"><span data-ms="Mulakan Percuma" data-en="Start Free">Mulakan Percuma</span>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -83,7 +83,7 @@ mt_srand( 7 ); // tetap supaya susunan sama setiap kali
     <div class="problem-layout">
     <div class="problem-copy">
     <p class="eyebrow" data-ms="Realiti" data-en="The Reality">Realiti</p>
-    <h2 id="problem-h" data-ms="Masalah yang <em>individu dan business owner</em> kerap hadapi" data-en="Problems <em>individuals and business owners</em> often face">Masalah yang <em>individu dan business owner</em> kerap hadapi</h2>
+    <h2 id="problem-h" data-ms="Masalah yang <em>individu dan pemilik bisnes</em> kerap hadapi" data-en="Problems <em>individuals and business owners</em> often face">Masalah yang <em>individu dan pemilik bisnes</em> kerap hadapi</h2>
     <p class="intro" data-ms="Kerja harian ramai boleh uruskan. Tapi bila sampai bab rekod, laporan dan cukai, mulalah pening." data-en="Most owners handle the day-to-day just fine. But records, reports and tax? That's where it gets messy.">Kerja harian ramai boleh uruskan. Tapi bila sampai bab rekod, laporan dan cukai, mulalah pening.</p>
 
     </div>
@@ -131,8 +131,8 @@ mt_srand( 7 ); // tetap supaya susunan sama setiap kali
   <div class="solve-in">
     <div class="solve-copy">
       <p class="eyebrow" data-ms="Kenalkan Resitku" data-en="Meet Resitku">Kenalkan Resitku</p>
-      <h2 id="solve-h" data-ms="Urusan akaun dan cukai.<br><em>Satu tempat.</em>" data-en="Accounts and tax matters.<br><em>One place.</em>">Urusan akaun dan cukai.<br><em>Satu tempat.</em></h2>
-      <p class="intro" data-ms="<b class=&quot;hl&quot;>Snap perbelanjaan dan pendapatan</b>, Resitku susun selebihnya, dari rekod harian hingga laporan untung rugi. Anda fokus membesarkan perniagaan, bukan mengejar kertas." data-en="<b class=&quot;hl&quot;>Snap your expenses and income</b>, and Resitku organises the rest, from daily records to profit and loss reports. You focus on growing your business, not chasing paper."><b class="hl">Snap perbelanjaan dan pendapatan</b>, Resitku susun selebihnya, dari rekod harian hingga laporan untung rugi. Anda fokus membesarkan perniagaan, bukan mengejar kertas.</p>
+      <h2 id="solve-h" data-ms="Semua resit, akaun &amp; cukai<br><em>dalam satu app.</em>" data-en="All your receipts, accounts &amp; tax<br><em>in one app.</em>">Semua resit, akaun &amp; cukai<br><em>dalam satu app.</em></h2>
+      <p class="intro" data-ms="Resitku Biz <b class=&quot;hl&quot;>susun rekod dan sediakan laporan</b> untuk anda. Lebih masa untuk berniaga, kurang pening hujung tahun." data-en="Resitku Biz <b class=&quot;hl&quot;>organises your records and prepares your reports</b>. More time for business, less year-end stress.">Resitku Biz <b class="hl">susun rekod dan sediakan laporan</b> untuk anda. Lebih masa untuk berniaga, kurang pening hujung tahun.</p>
     </div>
     <div class="fstage">
     <ul class="fcol">
@@ -188,15 +188,16 @@ $marquee = array( $slogan, $slogan, $slogan, $slogan ); // diulang supaya jalur 
     <div class="demo-snap" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="demo-copy">
       <p class="eyebrow" data-ms="Cara Guna" data-en="How It Works">Cara Guna</p>
-      <h2 id="demo-h" data-ms="Resit Dah Di Tangan.<br><em>Biar Resitku Susunkan.</em>" data-en="Receipt in Hand.<br><em>Let Resitku Organise It.</em>">Resit Dah Di Tangan.<br><em>Biar Resitku Susunkan.</em></h2>
-      <p class="intro" data-ms="Snap perbelanjaan dan pendapatan. Resitku bantu baca dan susun, anda semak dan sahkan." data-en="Snap your expenses and income. Resitku helps read and organise them; you review and confirm.">Snap perbelanjaan dan pendapatan. Resitku bantu baca dan susun, anda semak dan sahkan.</p>
+      <h2 id="demo-h" data-ms="Duit Masuk, Duit Keluar.<br><em>Semua Tercatat.</em>" data-en="Money In, Money Out.<br><em>All Recorded.</em>">Duit Masuk, Duit Keluar.<br><em>Semua Tercatat.</em></h2>
+      <p class="intro" data-ms="Snap setiap transaksi harian. Resitku asingkan perbelanjaan dan pendapatan untuk anda." data-en="Snap every daily transaction. Resitku sorts your expenses and income for you.">Snap setiap transaksi harian. Resitku asingkan perbelanjaan dan pendapatan untuk anda.</p>
       <ol class="dsteps">
-      <li class="dstep on" data-i="0"><button type="button" class="dbtn"><span class="dnum">01</span><span class="dtt" data-ms="Pilih Jenis Rekod" data-en="Choose the Record Type">Pilih Jenis Rekod</span></button><div class="dbody"><p data-ms="Mula dengan memilih sama ada ia perbelanjaan atau pendapatan, satu resit atau banyak sekali gus." data-en="Start by choosing whether it is an expense or income, a single receipt or many at once.">Mula dengan memilih sama ada ia perbelanjaan atau pendapatan, satu resit atau banyak sekali gus.</p></div></li>
-      <li class="dstep" data-i="1"><button type="button" class="dbtn"><span class="dnum">02</span><span class="dtt" data-ms="Snap Resit Anda" data-en="Snap Your Receipt">Snap Resit Anda</span></button><div class="dbody"><p data-ms="Ambil gambar resit sebaik sahaja anda menerimanya. Tak perlu lagi simpan kertas yang mudah lusuh." data-en="Take a photo of your receipt the moment you get it. No more fragile paper to keep.">Ambil gambar resit sebaik sahaja anda menerimanya. Tak perlu lagi simpan kertas yang mudah lusuh.</p></div></li>
-      <li class="dstep" data-i="2"><button type="button" class="dbtn"><span class="dnum">03</span><span class="dtt" data-ms="AI Baca, Anda Semak" data-en="AI Reads, You Review">AI Baca, Anda Semak</span></button><div class="dbody"><p data-ms="Biar AI membaca nama kedai, tarikh dan jumlah. Anda hanya perlu semak dan sahkan." data-en="Let AI read the shop name, date and total. You just review and confirm.">Biar AI membaca nama kedai, tarikh dan jumlah. Anda hanya perlu semak dan sahkan.</p></div></li>
-      <li class="dstep" data-i="3"><button type="button" class="dbtn"><span class="dnum">04</span><span class="dtt" data-ms="Disusun Mengikut Kategori" data-en="Organised by Category">Disusun Mengikut Kategori</span></button><div class="dbody"><p data-ms="Setiap resit dikategorikan secara automatik mengikut jenis perniagaan anda, dan boleh disemak sebagai Approved, Pending atau Rejected." data-en="Every receipt is categorised automatically based on the nature of your business, and can be reviewed as Approved, Pending or Rejected.">Setiap resit dikategorikan secara automatik mengikut jenis perniagaan anda, dan boleh disemak sebagai Approved, Pending atau Rejected.</p></div></li>
+      <li class="dstep on" data-i="0"><button type="button" class="dbtn"><span class="dnum">01</span><span class="dtt" data-ms="Pilih Jenis Rekod" data-en="Choose the Record Type">Pilih Jenis Rekod</span></button><div class="dbody"><p data-ms="Pilih perbelanjaan atau pendapatan, kemudian rekodkan satu transaksi atau banyak sekali gus." data-en="Choose expense or income, then record one transaction or several at once.">Pilih perbelanjaan atau pendapatan, kemudian rekodkan satu transaksi atau banyak sekali gus.</p></div></li>
+      <li class="dstep" data-i="1"><button type="button" class="dbtn"><span class="dnum">02</span><span class="dtt" data-ms="Snap Bukti Transaksi" data-en="Snap Your Transaction">Snap Bukti Transaksi</span></button><div class="dbody"><p data-ms="Ambil gambar resit, invois atau bukti bayaran bagi perbelanjaan dan pendapatan. Semuanya boleh direkod terus dari telefon." data-en="Snap a receipt, invoice or payment proof for an expense or income. Record it all from your phone.">Ambil gambar resit, invois atau bukti bayaran bagi perbelanjaan dan pendapatan. Semuanya boleh direkod terus dari telefon.</p></div></li>
+      <li class="dstep" data-i="2"><button type="button" class="dbtn"><span class="dnum">03</span><span class="dtt" data-ms="AI Baca, Anda Semak" data-en="AI Reads, You Review">AI Baca, Anda Semak</span></button><div class="dbody"><p data-ms="AI bantu baca butiran seperti tarikh dan jumlah daripada gambar. Anda semak dan sahkan rekodnya." data-en="AI helps read details such as the date and amount from your photo. Review and confirm the record.">AI bantu baca butiran seperti tarikh dan jumlah daripada gambar. Anda semak dan sahkan rekodnya.</p><p class="dmore" data-ms="Ketepatan data <b>99.2%</b>, purata bacaan <b>0.8 saat</b> dan menyokong <b>12 bahasa</b>." data-en="<b>99.2%</b> data accuracy, <b>0.8s</b> average read time and <b>12 languages</b> supported.">Ketepatan data <b>99.2%</b>, purata bacaan <b>0.8 saat</b> dan menyokong <b>12 bahasa</b>.</p></div></li>
+      <li class="dstep" data-i="3"><button type="button" class="dbtn"><span class="dnum">04</span><span class="dtt" data-ms="Disusun Mengikut Kategori" data-en="Organised by Category">Disusun Mengikut Kategori</span></button><div class="dbody"><p data-ms="Rekod perbelanjaan dan pendapatan disusun mengikut kategori supaya mudah dicari, disemak dan dipantau." data-en="Expense and income records are organised by category, making them easier to find, review and track.">Rekod perbelanjaan dan pendapatan disusun mengikut kategori supaya mudah dicari, disemak dan dipantau.</p><p class="dmore" data-ms="Resit disimpan selamat dalam cloud selama <b>7 tahun</b>, sedia bila-bila masa untuk semakan cukai." data-en="Receipts are stored safely in the cloud for <b>7 years</b>, ready any time for tax reviews.">Resit disimpan selamat dalam cloud selama <b>7 tahun</b>, sedia bila-bila masa untuk semakan cukai.</p></div></li>
       <li class="dstep" data-i="4"><button type="button" class="dbtn"><span class="dnum">05</span><span class="dtt" data-ms="Terus Jadi Laporan" data-en="Instantly a Report">Terus Jadi Laporan</span></button><div class="dbody"><p data-ms="Jumlah pendapatan dan perbelanjaan dikira untuk anda. Lihat gambaran untung rugi bila-bila masa." data-en="Total income and expenses are calculated for you. See your profit and loss any time.">Jumlah pendapatan dan perbelanjaan dikira untuk anda. Lihat gambaran untung rugi bila-bila masa.</p></div></li>
       </ol>
+      <a class="demo-next" href="#resitku-biz"><span data-ms="Bisnes makin besar? Ada yang lebih lengkap" data-en="Business growing? There's a fuller system">Bisnes makin besar? Ada yang lebih lengkap</span><b>Resitku Biz<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
     </div>
     <div class="dphone"><div class="dscreen">
           <img src="<?php echo esc_url( get_theme_file_uri( 'assets/demo-1-scanner.webp' ) ); ?>" alt="Skrin Scanner: pilih perbelanjaan atau pendapatan, tunggal atau berbilang" data-en-alt="Scanner screen: choose expense or income, single or multiple" width="560" height="1214" loading="lazy" class="on">
@@ -217,14 +218,13 @@ $marquee = array( $slogan, $slogan, $slogan, $slogan ); // diulang supaya jalur 
       <span data-ms="Resit anda disimpan selamat dalam cloud, sedia bila-bila masa untuk semakan cukai." data-en="Your receipts stay safely in the cloud, ready any time for tax reviews.">Resit anda disimpan selamat dalam cloud, sedia bila-bila masa untuk semakan cukai.</span>
       <em aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></em>
     </div></div>
-    <a class="demo-next" href="#resitku-biz"><span data-ms="Bisnes makin besar? Ada yang lebih lengkap" data-en="Business growing? There's a fuller system">Bisnes makin besar? Ada yang lebih lengkap</span><b>Resitku Biz<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></a>
   </div>
   <div class="demo-fx">
     <div class="demo-fill" aria-hidden="true"></div>
     <div class="biz-hero">
       <span class="biz-new"><span class="sp" style="--a:0"></span><span class="sp" style="--a:45"></span><span class="sp" style="--a:90"></span><span class="sp" style="--a:135"></span><span class="sp" style="--a:180"></span><span class="sp" style="--a:225"></span><span class="sp" style="--a:270"></span><span class="sp" style="--a:315"></span><span class="dot" aria-hidden="true"></span><span data-ms="BARU" data-en="NEW">BARU</span></span>
       <p class="biz-mark">Resitku <b>Biz</b></p>
-      <p class="biz-hero-t" data-ms="Akaun perniagaan anda, kemas dan sentiasa siap" data-en="Your business accounts, always neat and ready">Akaun perniagaan anda, kemas dan sentiasa siap</p>
+      <p class="biz-hero-t" data-ms="Sistem perakaunan bisnes yang kemas, jelas dan sentiasa bersedia" data-en="Business accounting made clear, organized and always ready">Sistem perakaunan bisnes yang kemas, jelas dan sentiasa bersedia</p>
     </div>
     <div class="biz-laptop" aria-hidden="true">
       <div class="biz-floating-device">
@@ -326,23 +326,73 @@ $partners = array(
         <a class="olink" href="#harga" data-ms="Mula Percuma &rarr;" data-en="Start Free &rarr;">Mula Percuma &rarr;</a>
       </div>
     </li>
-    <li class="ocard">
-      <div class="oimg"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/ejen-cukai-berlesen.webp' ) . '?v=' . filemtime( get_theme_file_path( 'assets/ejen-cukai-berlesen.webp' ) ) ); ?>" width="896" height="896" loading="lazy" decoding="async" alt="Upah ejen cukai LHDN berlesen: rekod kewangan tepat, hantar borang cukai tepat masa, pematuhan cukai tanpa rasa bimbang"></div>
+    <li class="ocard tax-offer">
+      <div class="oimg"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/ejen-cukai-berlesen.webp' ) . '?v=' . filemtime( get_theme_file_path( 'assets/ejen-cukai-berlesen.webp' ) ) ); ?>" width="896" height="896" loading="lazy" decoding="async" alt="Ejen cukai membantu menyediakan borang cukai individu"></div>
       <div class="obody">
         <h3 data-ms="Upah Ejen Cukai Berlesen" data-en="Hire a Licensed Tax Agent">Upah Ejen Cukai Berlesen</h3>
-        <p data-ms="Dihubungkan dengan ejen cukai berlesen rakan kami untuk urusan percukaian perniagaan anda." data-en="Get connected with our partner licensed tax agents for your business tax matters.">Dihubungkan dengan ejen cukai berlesen rakan kami untuk urusan percukaian perniagaan anda.</p>
-        <a class="olink" href="<?php echo esc_url( home_url( '/hubungi' ) ); ?>" data-ms="Hubungi Kami &rarr;" data-en="Contact Us &rarr;">Hubungi Kami &rarr;</a>
+        <p data-ms="Pilih pakej Borang B atau Borang BE yang sesuai dengan pendapatan anda. Bermula RM300." data-en="Choose the Form B or Form BE package that fits your income. From RM300.">Pilih pakej Borang B atau Borang BE yang sesuai dengan pendapatan anda. Bermula RM300.</p>
+        <button class="olink tax-offer-open" type="button" aria-haspopup="dialog" aria-controls="tax-packages" data-ms="Lihat Pakej &rarr;" data-en="View Packages &rarr;">Lihat Pakej &rarr;</button>
       </div>
     </li>
-    <li class="ocard">
+    <li class="ocard account-offer">
       <div class="oimg"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/virtual-accountant-bertauliah.webp' ) . '?v=' . filemtime( get_theme_file_path( 'assets/virtual-accountant-bertauliah.webp' ) ) ); ?>" width="896" height="896" loading="lazy" decoding="async" alt="Upah virtual akauntan bertauliah: dapatkan akauntan sendiri dengan bayaran mampu milik"></div>
       <div class="obody">
         <h3 data-ms="Upah Virtual Accountant Bertauliah" data-en="Hire a Certified Virtual Accountant">Upah Virtual Accountant Bertauliah</h3>
-        <p data-ms="Sokongan untuk memantau rekod, laporan bulanan dan peringatan akaun serta cukai bagi pihak anda." data-en="Support to keep watch of your records, monthly reports and account and tax reminders on your behalf.">Sokongan untuk memantau rekod, laporan bulanan dan peringatan akaun serta cukai bagi pihak anda.</p>
-        <a class="olink" href="<?php echo esc_url( home_url( '/virtual-accountant/' ) ); ?>" data-ms="Ketahui Lanjut &rarr;" data-en="Learn More &rarr;">Ketahui Lanjut &rarr;</a>
+        <p data-ms="Pilih bantuan akaun mengikut saiz bisnes anda, daripada rekod tahunan hingga semakan berkala." data-en="Choose accounting support for your business, from annual records to regular reviews.">Pilih bantuan akaun mengikut saiz bisnes anda, daripada rekod tahunan hingga semakan berkala.</p>
+        <button class="olink account-offer-open" type="button" aria-haspopup="dialog" aria-controls="account-packages" data-ms="Lihat Pakej &rarr;" data-en="View Packages &rarr;">Lihat Pakej &rarr;</button>
       </div>
     </li>
   </ul>
+  <dialog id="tax-packages" class="tax-packages" aria-labelledby="tax-packages-title">
+    <button type="button" class="tax-packages-close" aria-label="Tutup" data-en-aria-label="Close">&times;</button>
+    <p class="tax-packages-kicker" data-ms="Perkhidmatan cukai" data-en="Tax services">Perkhidmatan cukai</p>
+    <h2 id="tax-packages-title" data-ms="Pilih pakej yang sesuai" data-en="Choose your package">Pilih pakej yang sesuai</h2>
+    <div class="tax-packages-grid">
+      <div><h3>Borang BE</h3><strong data-ms="Bermula RM300" data-en="From RM300">Bermula RM300</strong><p data-ms="Untuk individu pemastautin dengan pendapatan penggajian dan pendapatan lain, tanpa pendapatan perniagaan." data-en="For resident individuals with employment and other income, without business income.">Untuk individu pemastautin dengan pendapatan penggajian dan pendapatan lain, tanpa pendapatan perniagaan.</p></div>
+      <div><h3>Borang B</h3><strong data-ms="Bermula RM600" data-en="From RM600">Bermula RM600</strong><p data-ms="Untuk individu pemastautin yang mempunyai pendapatan perniagaan, termasuk jika turut menerima gaji atau pendapatan lain." data-en="For resident individuals with business income, including those who also receive salary or other income.">Untuk individu pemastautin yang mempunyai pendapatan perniagaan, termasuk jika turut menerima gaji atau pendapatan lain.</p></div>
+    </div>
+    <a class="tax-packages-contact" href="<?php echo esc_url( home_url( '/hubungi' ) ); ?>" data-ms="Tanya tentang pakej &rarr;" data-en="Ask about a package &rarr;">Tanya tentang pakej &rarr;</a>
+  </dialog>
+  <dialog id="account-packages" class="tax-packages account-packages" aria-labelledby="account-packages-title">
+    <button type="button" class="tax-packages-close" aria-label="Tutup" data-en-aria-label="Close">&times;</button>
+    <p class="tax-packages-kicker" data-ms="Perkhidmatan akaun" data-en="Accounting services">Perkhidmatan akaun</p>
+    <h2 id="account-packages-title" data-ms="Pilih pakej akaun anda" data-en="Choose your accounting package">Pilih pakej akaun anda</h2>
+    <div class="account-packages-tabs" role="group" aria-label="Pilih pakej akaun" data-en-aria-label="Choose accounting package">
+      <button type="button" aria-pressed="true">Starter</button><button type="button" aria-pressed="false">Basic</button><button type="button" aria-pressed="false">Standard</button><button type="button" aria-pressed="false">Advance</button>
+    </div>
+    <div class="tax-packages-grid account-packages-grid">
+      <div><h3>Starter</h3><strong>RM699 <small data-ms="/tahun" data-en="/yearly">/tahun</small></strong><ul><li data-ms="Akaun tahunan" data-en="Annual accounts">Akaun tahunan</li><li data-ms="Penyata untung rugi &amp; kunci kira-kira" data-en="Profit &amp; loss and balance sheet">Penyata untung rugi &amp; kunci kira-kira</li><li data-ms="Resitku Freemium" data-en="Resitku Freemium">Resitku Freemium</li><li data-ms="1 sesi konsultasi" data-en="1 consultation session">1 sesi konsultasi</li><li data-ms="Semakan rekod tahunan &amp; sokongan asas" data-en="Annual record review and basic support">Semakan rekod tahunan &amp; sokongan asas</li></ul><p class="account-limit" data-ms="Had jualan tahunan RM50K" data-en="Annual sales limit RM50K">Had jualan tahunan RM50K</p></div>
+      <div><h3>Basic</h3><strong>RM999 <small data-ms="/tahun" data-en="/yearly">/tahun</small></strong><ul><li data-ms="Akaun tahunan &amp; penyata kewangan" data-en="Annual accounts and financial statements">Akaun tahunan &amp; penyata kewangan</li><li data-ms="Penyesuaian bank &amp; lejar penuh" data-en="Bank reconciliation and full ledger">Penyesuaian bank &amp; lejar penuh</li><li data-ms="Resitku Freemium" data-en="Resitku Freemium">Resitku Freemium</li><li data-ms="2 sesi konsultasi" data-en="2 consultation sessions">2 sesi konsultasi</li><li data-ms="Semakan rekod tahunan &amp; sokongan asas" data-en="Annual record review and basic support">Semakan rekod tahunan &amp; sokongan asas</li></ul><p class="account-limit" data-ms="Had jualan tahunan RM100K" data-en="Annual sales limit RM100K">Had jualan tahunan RM100K</p></div>
+      <div><h3>Standard</h3><strong>RM1,399 <small data-ms="/tahun" data-en="/yearly">/tahun</small></strong><ul><li data-ms="Akaun tahunan &amp; penyata kewangan" data-en="Annual accounts and financial statements">Akaun tahunan &amp; penyata kewangan</li><li data-ms="Penyesuaian bank &amp; lejar penuh" data-en="Bank reconciliation and full ledger">Penyesuaian bank &amp; lejar penuh</li><li data-ms="Resitku Premium" data-en="Resitku Premium">Resitku Premium</li><li data-ms="3 sesi konsultasi" data-en="3 consultation sessions">3 sesi konsultasi</li><li data-ms="Semakan rekod selama 6 bulan &amp; sokongan WhatsApp" data-en="Six months of record reviews and WhatsApp support">Semakan rekod selama 6 bulan &amp; sokongan WhatsApp</li></ul><p class="account-limit" data-ms="Had jualan tahunan RM300K" data-en="Annual sales limit RM300K">Had jualan tahunan RM300K</p></div>
+      <div><h3>Advance</h3><strong>RM1,899 <small data-ms="/tahun" data-en="/yearly">/tahun</small></strong><ul><li data-ms="Akaun tahunan &amp; penyata kewangan" data-en="Annual accounts and financial statements">Akaun tahunan &amp; penyata kewangan</li><li data-ms="Penyesuaian bank &amp; lejar penuh" data-en="Bank reconciliation and full ledger">Penyesuaian bank &amp; lejar penuh</li><li data-ms="Resitku Premium" data-en="Resitku Premium">Resitku Premium</li><li data-ms="Konsultasi &amp; semakan rekod tanpa had" data-en="Unlimited consultations and record reviews">Konsultasi &amp; semakan rekod tanpa had</li><li data-ms="Sokongan keutamaan" data-en="Priority support">Sokongan keutamaan</li></ul><p class="account-limit" data-ms="Had jualan tahunan RM500K" data-en="Annual sales limit RM500K">Had jualan tahunan RM500K</p></div>
+    </div>
+    <a class="tax-packages-contact" href="<?php echo esc_url( home_url( '/hubungi' ) ); ?>" data-ms="Tanya tentang pakej akaun &rarr;" data-en="Ask about accounting packages &rarr;">Tanya tentang pakej akaun &rarr;</a>
+  </dialog>
+  <script>
+  (function () {
+    [['.tax-offer', 'tax-packages'], ['.account-offer', 'account-packages']].forEach(function (pair) {
+      var card = document.querySelector(pair[0]), dialog = document.getElementById(pair[1]);
+      if (!card || !dialog) return;
+      card.addEventListener('click', function () { dialog.showModal(); });
+      card.querySelector('button[aria-haspopup="dialog"]').addEventListener('click', function (event) { event.stopPropagation(); dialog.showModal(); });
+      dialog.querySelector('.tax-packages-close').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+    });
+    var account = document.getElementById('account-packages');
+    if (account) {
+      var tabs = account.querySelectorAll('.account-packages-tabs button');
+      var plans = account.querySelectorAll('.account-packages-grid > div');
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (item, i) { item.setAttribute('aria-pressed', i === index ? 'true' : 'false'); });
+          plans.forEach(function (item, i) { item.classList.toggle('selected', i === index); });
+        });
+      });
+      plans[0].classList.add('selected');
+      account.classList.add('account-tabs-ready');
+    }
+  })();
+  </script>
 </section>
 
 <?php
@@ -528,13 +578,36 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
   <a class="cad" href="https://gerakluu.com" target="_blank" rel="noopener">
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#D4FF3F"/><path fill="#11151c" d="M12 37l7-24h7l-7 24zM24 37l7-24h7l-7 24z"/><path fill="#D4FF3F" d="M29 20l3-3 3 3-3 3z"/></svg>
     <span><small data-ms="Dah cuba Gerak Luu? Produk terbaharu kami" data-en="Tried Gerak Luu yet? Our newest product">Dah cuba Gerak Luu? Produk terbaharu kami</small><b>Gerak Luu</b><span data-ms="Navigasi untuk jalan Malaysia" data-en="Navigation for Malaysian roads">Navigasi untuk jalan Malaysia</span></span>
-    <i aria-hidden="true">gerakluu.com &rarr;</i>
+    <i aria-hidden="true" data-ms="Layari gerakluu.com &rarr;" data-en="Visit gerakluu.com &rarr;">Layari gerakluu.com &rarr;</i>
   </a>
 </section>
 
 </main>
 <?php get_template_part( 'footer', 'site' ); ?>
 <script>
+(function () { // telefon/tablet: sorok butang chat ketika seksyen Cara Guna penuh skrin supaya tak tutup teks kad langkah
+  var sec = document.getElementById('cara-guna'), mq = matchMedia('(max-width: 1024px)'), tick = 0;
+  if (!sec) return;
+  function upd() { tick = 0; var r = sec.getBoundingClientRect();
+    document.body.classList.toggle('fab-off', mq.matches && r.top < innerHeight * .3 && r.bottom > innerHeight * .7); }
+  addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); upd();
+})();
+(function () { // animasi masuk: tajuk, teks dan kad timbul satu demi satu bila masuk skrin
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups = ['.solve-copy > *', '.offer > h2', '.ocard', '.testi > .eyebrow, .testi > h2, .testi > .psub', '.faq-intro > *', '.faq-item', '.ctext > *'];
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el, i) {
+      if (el.getBoundingClientRect().top < innerHeight) return; // yang dah kelihatan semasa muat, biarkan
+      el.style.setProperty('--rd', Math.min(i, 6) * 0.09 + 's');
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  });
+})();
 (function () { // skrin dan langkah bertukar mengikut scroll; klik langkah untuk lompat
   var sec = document.querySelector('.demo'), steps = sec.querySelectorAll('.dstep'), imgs = sec.querySelectorAll('.dscreen img'), n = steps.length, cur = -1, ticking = false;
   var phone = sec.querySelector('.dphone'), reduced = matchMedia('(prefers-reduced-motion: reduce)'), target = 0, progress = 0, frame = 0, lastTime = 0;
@@ -689,7 +762,8 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
   var ticking = false;
   function update() {
     ticking = false;
-    var r = sec.getBoundingClientRect(), n = Math.max(0, Math.min(1, (innerHeight - r.bottom) / (innerHeight * .45)));
+    var r = sec.getBoundingClientRect(), mobile = innerWidth <= 900;
+    var n = Math.max(0, Math.min(1, ((mobile ? innerHeight * .45 : innerHeight) - r.bottom) / (innerHeight * (mobile ? .55 : .45))));
     flood.style.setProperty('--f', (n * n * (3 - 2 * n)).toFixed(3));
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });

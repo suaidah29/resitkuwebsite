@@ -9,6 +9,15 @@
   btn.innerHTML = '<span></span><span></span><span></span>';
   links.id = 'nav-links';
   cta.appendChild(btn);
+  var language = nav.querySelector('.lang');
+  var mobile = matchMedia('(max-width: 960px)');
+  function placeLanguage() {
+    if (!language) return;
+    if (mobile.matches) links.appendChild(language);
+    else cta.insertBefore(language, cta.firstChild);
+  }
+  placeLanguage();
+  mobile.addEventListener('change', placeLanguage);
   // Butang CTA disalin ke panel untuk telefon kecil (bar nav terlalu sempit); CSS sembunyikan salinan ini pada skrin lebih lebar.
   nav.querySelectorAll('.cta .btn, :scope > .btn').forEach(function (b) {
     var c = b.cloneNode(true); c.classList.add('links-cta'); links.appendChild(c);

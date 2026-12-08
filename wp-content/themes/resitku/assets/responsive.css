@@ -43,13 +43,28 @@ input, textarea, select { min-width: 0; max-width: 100%; }
     inset: 0 0 auto 0; height: var(--hh);
     background:
       linear-gradient(180deg, rgb(255 253 245 / .75), rgb(255 253 245 / 0) 90px),
-      linear-gradient(180deg, transparent 55%, var(--paper) 100%),
       url(hero-bg-amir.webp) 74% top / cover no-repeat;
+    /* foto sendiri larut ke latar hero dengan lengkung lembut, bukan dipotong warna padu: tiada garisan di hujung gambar */
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, rgb(0 0 0 / .86) 58%, rgb(0 0 0 / .6) 70%, rgb(0 0 0 / .32) 82%, rgb(0 0 0 / .12) 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 45%, rgb(0 0 0 / .86) 58%, rgb(0 0 0 / .6) 70%, rgb(0 0 0 / .32) 82%, rgb(0 0 0 / .12) 92%, transparent 100%);
   }
-  .hero .wrap { padding-top: calc(var(--hh) - 124px); }
+  nav .links .lang { align-self: stretch; justify-content: center; margin: 8px 6px 4px; }
+  .hero .wrap { padding-top: calc(var(--hh) - 96px); }
 }
 html { overflow-x: clip; } /* sama dengan body supaya telefon tak melebarkan viewport */
 @media (max-width:600px) {
+  .biz-hero { top: 174px; }
+  .demo .biz-laptop { transform: perspective(1800px) translateX(calc((1 - var(--e, 0)) * 100vw)) rotateY(calc((1 - var(--e, 0)) * -9deg)) translateY(calc(var(--b, 0) * 5vh - 38px)) scale(calc((.92 + var(--e, 0) * .08) * (1 - var(--b, 0) * .14))); }
+  .demo .biz-steps { display: block; top: auto; bottom: 108px; left: 18px; right: 18px; width: auto; text-align: left; transform: translateY(calc((1 - var(--s, 0)) * 20px)); }
+  .biz-steps > .eyebrow, .demo .biz-steps > h2 { display: none; }
+  .biz-steps .tsteps { margin: 0; }
+  .biz-steps .tstep { display: none; padding: 12px 16px; border-radius: 18px; background: rgb(255 255 255 / .96); box-shadow: 0 12px 30px rgb(40 35 16 / .15); }
+  .biz-steps .tstep.on { display: block; }
+  .biz-steps .tbtn { font-size: 15px; min-height: 36px; }
+  .biz-steps .tbody { margin-left: 50px; }
+  .biz-steps .tin p { font-size: 13px; line-height: 1.4; }
+  .faq-section + .comm { margin-top: -3px; background: var(--yellow); }
+  .testi { margin-top: 42px; padding-top: 70px; background: var(--yellow); }
   .hero, .hero .wrap, .hero .copy { max-width: 100%; min-width: 0; }
   .hero .lead { max-width: 100%; }
   .hero .stores { gap: 10px; }
@@ -59,6 +74,7 @@ html { overflow-x: clip; } /* sama dengan body supaya telefon tak melebarkan vie
   .hero .store b { font-size: 18px; white-space: nowrap; }
   nav .lang button { min-width: 36px; min-height: 36px; }
   .hero h1 { font-size: clamp(30px,8vw,44px); overflow-wrap: anywhere; }
+  .hero h1 em { display: table; margin-inline: auto; text-align: center; }
   .hero .lead { font-size: 16px; line-height: 1.6; }
   .hero .badge { font-size: 11px; padding: 10px 14px; }
   .solve, .offer, .pricing, .comm, .faq-section { padding-inline: var(--page-gutter); }
@@ -101,7 +117,7 @@ html { overflow-x: clip; } /* sama dengan body supaya telefon tak melebarkan vie
 }
 @media (max-height:650px) {
   .demo-fx { --lw: min(760px,76vw,calc((100svh - 180px) * 1.1)); padding-top: 86px; }
-  .biz-hero { top: 82px; }
+  .biz-hero { top: 130px; }
   .biz-hero-t { font-size: 14px; }
   .legal-aside { position: static; max-height: 260px; }
 }
@@ -117,3 +133,42 @@ html { overflow-x: clip; } /* sama dengan body supaya telefon tak melebarkan vie
 .content-page .content-related { margin-top: 28px; font-size: 15px; }
 .content-related a { text-decoration: underline; }
 @media(max-width:600px) { .content-page { padding-top: 115px; } .content-page p { font-size: 16px; } }
+
+/* iPad Pro & skrin potret lebar: anjak latar hero supaya lelaki dan telefon di tangannya kedua-duanya nampak */
+@media (min-width:961px) and (orientation:portrait) {
+  .hero { background-position: 78% top; }
+}
+
+/* iPad Pro & skrin potret lebar: sambungan hero → Realiti dilembutkan lagi (pudar hero lebih panjang, krim penuh jauh sebelum sambungan) */
+@media (min-width:961px) and (orientation:portrait) {
+  .hero::after { height: 46vh;
+    background: linear-gradient(180deg, rgb(255 253 245 / 0) 0%, rgb(255 253 245 / .12) 14%, rgb(255 253 245 / .35) 28%, rgb(255 253 245 / .62) 42%, rgb(255 253 245 / .85) 56%, rgb(255 253 245 / .97) 66%, var(--paper) 72%, var(--paper) 100%); }
+}
+
+/* Laptop pendek (1280×720, 1366×768 dsb.): hero lebih padat supaya butang muat turun & "40,000+ pengguna" muat dalam skrin pertama */
+@media (min-width:961px) and (max-height:820px) and (orientation:landscape) {
+  .hero { padding-top: 96px; }
+  .hero .wrap { min-height: calc(100vh - 96px); }
+  .hero .copy { padding-bottom: 96px; }
+  .hero h1 { margin-top: 14px; font-size: clamp(30px, 3.3vw, 46px); }
+  .hero .stores { margin-top: 22px; gap: 12px; flex-wrap: nowrap; }
+  .hero .store { padding: 7px 14px; }
+  .hero .store svg { width: 26px; height: 26px; }
+  .hero .store b { font-size: 19px; }
+}
+
+/* Skrin besar (2K/4K, 2560×1440 ke atas): besarkan teks utama supaya tak nampak kecil di tengah skrin luas */
+@media (min-width:2200px) and (min-height:1200px) {
+  nav { zoom: 1.25; }
+  .hero .copy { zoom: 1.32; }
+  .hero .stores { flex-wrap: nowrap; }
+  .hero .store { flex: none; white-space: nowrap; }
+  .problem-copy, .problem .steps, .problem .pclose { zoom: 1.18; }
+}
+/* 4K (3840×2160): besarkan lagi */
+@media (min-width:3200px) and (min-height:1800px) {
+  nav { zoom: 1.7; }
+  .hero .copy { zoom: 1.5; }
+  .problem-copy, .problem .steps, .problem .pclose { zoom: 1.6; }
+  .problem-scene-art { width: 100%; } /* gambar penuh lebar skrin 4K, bukan terhad 1920px */
+}

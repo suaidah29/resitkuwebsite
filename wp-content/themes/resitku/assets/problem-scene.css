@@ -13,12 +13,12 @@
 }
 .problem-scene-art {
   width:min(100%, 1920px); aspect-ratio:16/9; position:relative; margin-inline:auto;
-  mask-image:linear-gradient(transparent 0%, rgb(0 0 0 / .15) 10%, rgb(0 0 0 / .45) 20%, rgb(0 0 0 / .8) 31%, #000 40%, #000 68%, transparent);
+  mask-image:linear-gradient(transparent 0%, transparent 2%, rgb(0 0 0 / .15) 10%, rgb(0 0 0 / .45) 20%, rgb(0 0 0 / .8) 31%, #000 40%, #000 68%, transparent);
 }
 .problem-scene-photo { display:block; width:100%; height:auto; }
 .problem-scene::after {
   position:absolute; inset:0; content:"";
-  background:linear-gradient(90deg, transparent 35%, rgb(250 249 239 / .18) 46%, rgb(250 249 239 / .91) 56%, rgb(250 249 239 / .98) 75%, var(--paper) 100%);
+  background:linear-gradient(90deg, transparent 24%, rgb(255 253 245 / .22) 36%, rgb(255 253 245 / .62) 49%, rgb(255 253 245 / .9) 61%, rgb(255 253 245 / .98) 72%, var(--paper) 84%);
 }
 .problem-catch {
   position:absolute; display:block; inset:0; width:100%; height:100%;
@@ -52,7 +52,7 @@
     position:sticky; top:0; height:100vh; box-sizing:border-box; max-width:none; margin:0;
     padding:clamp(96px, 12vh, 124px) 24px clamp(16px, 3vh, 36px);
   }
-  .problem-layout { margin:0 auto; row-gap:clamp(10px, 1.6vh, 18px); }
+  .problem-layout { max-width:1440px; margin:0 auto; row-gap:clamp(10px, 1.6vh, 18px); }
   .problem h2 { margin-top:10px; font-size:clamp(26px, min(2.7vw, 4.4vh), 36px); }
   .problem .intro { margin-top:10px; font-size:clamp(15px, 2.1vh, 17px); line-height:1.55; }
   .problem .steps { gap:clamp(10px, 1.7vh, 16px); margin-top:4px; }
@@ -79,10 +79,13 @@
   }
   .problem .problem-scene {
     position:relative; inset:auto; z-index:auto; grid-row:1; grid-column:1;
-    margin:-16px -24px 0; aspect-ratio:16/10;
+    margin:-16px -24px 0; aspect-ratio:16/12;
+    /* pudar bawah pada bingkai (bukan pada gambar yang lebih tinggi dan terpotong) supaya hujungnya sentiasa lutsinar: tiada garisan */
+    -webkit-mask-image:linear-gradient(to bottom, #000 74%, rgb(0 0 0 / .8) 82%, rgb(0 0 0 / .45) 90%, rgb(0 0 0 / .15) 96%, transparent 100%);
+    mask-image:linear-gradient(to bottom, #000 74%, rgb(0 0 0 / .8) 82%, rgb(0 0 0 / .45) 90%, rgb(0 0 0 / .15) 96%, transparent 100%);
   }
-  .problem-scene-art { width:155%; margin:0; mask-image:none; }
-  .problem-scene::after { background:linear-gradient(transparent 75%, var(--paper)); }
+  .problem-scene-art { width:155%; margin:0; mask-image:linear-gradient(to bottom, transparent 0%, transparent 2%, #000 12%); } /* atas sahaja; pudar bawah pada .problem-scene */
+  .problem-scene::after { background:linear-gradient(transparent 90%, var(--paper)); }
   .problem-copy { grid-row:2; }
   .problem-layout .steps { grid-row:3; }
   .problem-layout .pclose { grid-row:4; }
@@ -98,7 +101,31 @@ img[src$="receipts/popular.webp"] { clip-path:polygon(.5% .7%,52% 1.5%,94% .9%,9
 img[src$="receipts/restoran.webp"] { clip-path:polygon(4.5% 2.3%,77% 0,100% 96%,2.5% 99.3%,0 42%,0 22%); }
 .problem-catch[hidden] { display:none; }
 .catch-flight {
-  position:fixed; top:0; left:0; z-index:12; pointer-events:none;
+  position:fixed; top:0; left:0; z-index:10; pointer-events:none; /* bawah teks hero (.hero .wrap z 11), atas gambar seksyen Masalah */
   height:auto; transform-origin:50% 84%; will-change:transform;
   filter:drop-shadow(0 4px 5px rgb(60 40 20 / .18));
+}
+
+/* Skrin desktop/tablet landskap yang rendah (cth. Nest Hub Max 1280x800, laptop 1366x768): padatkan supaya ayat penutup muat dalam satu skrin */
+@media (min-width:901px) and (min-height:651px) and (max-height:860px) {
+  .problem-in { padding-top:clamp(88px, 11vh, 100px); padding-bottom:12px; }
+  .problem-layout { row-gap:10px; }
+  .problem h2 { font-size:clamp(24px, min(2.5vw, 4vh), 32px); }
+  .problem .intro { margin-top:6px; font-size:15px; line-height:1.5; }
+  .problem .steps { gap:9px; }
+  .problem .pcard { padding-block:9px; }
+  .problem .pclose { margin-top:4px; font-size:15px; line-height:1.45; }
+}
+@media (min-width:901px) and (max-width:1100px) and (min-height:651px) and (max-height:860px) {
+  .problem h2 { font-size:clamp(22px, 2.6vw, 28px); }
+  .problem .pclose { font-size:14px; }
+  .problem .pcard p { font-size:13.5px; }
+}
+
+/* iPad Pro & skrin potret lebar: gambar ikut tinggi skrin (bukan lebar) supaya besar, lelaki di kiri dan tepinya pudar lembut */
+@media (min-width:901px) and (orientation:portrait) {
+  .problem .problem-scene { display:flex; flex-direction:column; justify-content:flex-end; } /* gambar rapat ke bawah skrin: tiada ruang putih semasa dipaku */
+  .problem-scene-art { flex:none; width:140vh; max-width:none; margin-left:-22%;
+    -webkit-mask-image:linear-gradient(transparent 0%, transparent 2%, rgb(0 0 0 / .15) 10%, rgb(0 0 0 / .45) 20%, rgb(0 0 0 / .8) 31%, #000 40%);
+    mask-image:linear-gradient(transparent 0%, transparent 2%, rgb(0 0 0 / .15) 10%, rgb(0 0 0 / .45) 20%, rgb(0 0 0 / .8) 31%, #000 40%); }
 }
