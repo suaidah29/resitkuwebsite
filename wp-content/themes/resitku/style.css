@@ -728,6 +728,9 @@ Text Domain: resitku
   .ocard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(120,80,0,.15); }
   .oimg { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; background: radial-gradient(circle at 30% 25%, #FFE680, #FFC800 70%); } /* petak supaya poster 1:1 tak terpotong */
   .oimg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* kad pertama: kandungan poster diturunkan sedikit (--oshift); ruang di atas diisi bahagian atas poster yang sama supaya warna bersambung */
+  .offer-grid .ocard:first-child .oimg { --oshift: 6%; overflow: hidden; background: #0b2349 url(assets/sistem-perakaunan-percuma.webp) center top / 100% auto no-repeat; }
+  .offer-grid .ocard:first-child .oimg img { transform: translateY(var(--oshift)); }
   .oimg svg { width: 38%; max-width: 150px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .otag { position: absolute; top: 16px; left: 16px; padding: 6px 14px; border-radius: 999px; background: #fff; font: 800 13px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: #7E5300; }
   .obody { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 26px 30px; }
