@@ -731,6 +731,38 @@ Text Domain: resitku
   /* kad pertama: kandungan poster diturunkan sedikit (--oshift); ruang di atas diisi bahagian atas poster yang sama supaya warna bersambung */
   .offer-grid .ocard:first-child .oimg { --oshift: 6%; overflow: hidden; background: #0b2349 url(assets/sistem-perakaunan-percuma.webp) center top / 100% auto no-repeat; }
   .offer-grid .ocard:first-child .oimg img { transform: translateY(var(--oshift)); }
+  /* Pop-up pakej ejen cukai (dialog asli) */
+  html.pakej-open { overflow: hidden; }
+  .pakej { width: min(860px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(40,30,0,.45); overflow: auto; overscroll-behavior: contain; }
+  .pakej::backdrop { background: rgba(20,16,4,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .pakej[open] { animation: pakej-in .28s cubic-bezier(.22,1,.36,1); }
+  @keyframes pakej-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+  .pakej-in { position: relative; padding: clamp(28px, 4vw, 44px); text-align: center; }
+  .pakej-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #F3ECD2; cursor: pointer; }
+  .pakej-x:hover, .pakej-x:focus-visible { background: var(--yellow); outline: none; }
+  .pakej-x svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+  .pakej .eyebrow { font: 800 13px var(--font-head); letter-spacing: .2em; text-transform: uppercase; color: #8a6a00; }
+  .pakej h3 { margin-top: 10px; font: 800 clamp(24px, 3vw, 34px)/1.15 var(--font-head); letter-spacing: -.02em; }
+  .pakej h3 em { font-style: normal; color: #A87300; }
+  .pakej-intro { max-width: 560px; margin: 12px auto 0; font-size: 16px; line-height: 1.6; color: #5c5744; }
+  .pakej-grid { margin-top: 26px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; text-align: left; }
+  .pplan { display: flex; flex-direction: column; padding: 24px 22px 22px; border-radius: 22px; background: #fff; border: 1px solid #ECE3C0; box-shadow: 0 10px 30px rgba(120,80,0,.08); }
+  .pplan-b { border: 2px solid var(--yellow); }
+  .pplan-tag { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: #FFF3C4; color: #7E5300; font: 800 11.5px var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+  .pplan h4 { margin-top: 12px; font: 800 22px/1.2 var(--font-head); }
+  .pplan-price { margin-top: 6px; font-family: var(--font-head); color: var(--ink); }
+  .pplan-price small { font-size: 14px; font-weight: 700; color: #7a7560; }
+  .pplan-price b { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+  .pplan-what { margin-top: 10px; font-size: 15px; line-height: 1.55; color: #3b3829; }
+  .pplan ul { list-style: none; margin: 14px 0 20px; padding: 0; display: grid; gap: 8px; }
+  .pplan li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.45; color: #5c5744; }
+  .pplan li svg { width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: #A87300; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .pplan-cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 18px; border-radius: 999px; background: var(--yellow); color: var(--ink); font: 800 15.5px var(--font-head); text-decoration: none; transition: background .2s, transform .2s; }
+  .pplan-cta:hover, .pplan-cta:focus-visible { background: var(--yellow-soft); transform: translateY(-1px); outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pplan-cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .pakej-note { max-width: 600px; margin: 20px auto 0; font-size: 14px; line-height: 1.55; color: #7a7560; }
+  @media (max-width: 640px) { .pakej { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; } .pakej-grid { grid-template-columns: 1fr; } .pakej-in { padding: 64px 18px 22px; } }
+  @media (prefers-reduced-motion: reduce) { .pakej[open] { animation: none; } }
   .oimg svg { width: 38%; max-width: 150px; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .otag { position: absolute; top: 16px; left: 16px; padding: 6px 14px; border-radius: 999px; background: #fff; font: 800 13px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: #7E5300; }
   .obody { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 26px 30px; }

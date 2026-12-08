@@ -331,7 +331,7 @@ $partners = array(
       <div class="obody">
         <h3 data-ms="Upah Ejen Cukai Berlesen" data-en="Hire a Licensed Tax Agent">Upah Ejen Cukai Berlesen</h3>
         <p data-ms="Dihubungkan dengan ejen cukai berlesen rakan kami untuk urusan percukaian perniagaan anda." data-en="Get connected with our partner licensed tax agents for your business tax matters.">Dihubungkan dengan ejen cukai berlesen rakan kami untuk urusan percukaian perniagaan anda.</p>
-        <a class="olink" href="<?php echo esc_url( home_url( '/hubungi' ) ); ?>" data-ms="Hubungi Kami &rarr;" data-en="Contact Us &rarr;">Hubungi Kami &rarr;</a>
+        <a class="olink" href="#pakej-cukai" aria-haspopup="dialog" data-ms="Ketahui Lanjut &rarr;" data-en="Learn More &rarr;">Ketahui Lanjut &rarr;</a>
       </div>
     </li>
     <li class="ocard">
@@ -343,6 +343,59 @@ $partners = array(
       </div>
     </li>
   </ul>
+<?php // Pop-up pakej ejen cukai: dibuka oleh "Ketahui Lanjut" pada kad Upah Ejen Cukai. Harga di sini sentiasa dipaparkan (tidak ikut tetapan sembunyi harga).
+$rk_wa = resitku_whatsapp_number();
+$rk_pakej = array(
+	array(
+		'id' => 'b', 'tag' => array( 'Ada bisnes', 'Business owner' ),
+		'name' => array( 'Hantar Borang B', 'File Form B' ), 'from' => array( 'Bermula', 'From' ), 'price' => 'RM600',
+		'what' => array( 'Borang B ialah borang cukai pendapatan LHDN untuk individu yang menjalankan perniagaan, sama ada milikan tunggal atau perkongsian.', 'Form B is the LHDN income tax return for individuals who run a business, either as a sole proprietor or in a partnership.' ),
+		'pts' => array(
+			array( 'Untuk peniaga, freelancer dan pemilik bisnes berdaftar', 'For traders, freelancers and registered business owners' ),
+			array( 'Pendapatan bisnes dan pendapatan lain dalam satu borang', 'Business income and other income in one form' ),
+			array( 'Tarikh akhir: 30 Jun setiap tahun', 'Deadline: 30 June each year' ),
+		),
+		'wa' => array( 'Hai Resitku, saya berminat dengan pakej Hantar Borang B (bermula RM600).', 'Hi Resitku, I am interested in the File Form B package (from RM600).' ),
+	),
+	array(
+		'id' => 'be', 'tag' => array( 'Tiada bisnes', 'No business' ),
+		'name' => array( 'Hantar Borang BE', 'File Form BE' ), 'from' => array( '', '' ), 'price' => 'RM300',
+		'what' => array( 'Borang BE ialah borang cukai pendapatan LHDN untuk individu yang tiada pendapatan perniagaan, contohnya pekerja makan gaji.', 'Form BE is the LHDN income tax return for individuals with no business income, such as salaried employees.' ),
+		'pts' => array(
+			array( 'Untuk pekerja bergaji, termasuk pendapatan sewa atau dividen', 'For salaried employees, including rental or dividend income' ),
+			array( 'Kami bantu semak pelepasan cukai yang boleh dituntut', 'We help check the tax reliefs you can claim' ),
+			array( 'Tarikh akhir: 30 April setiap tahun', 'Deadline: 30 April each year' ),
+		),
+		'wa' => array( 'Hai Resitku, saya berminat dengan pakej Hantar Borang BE (RM300).', 'Hi Resitku, I am interested in the File Form BE package (RM300).' ),
+	),
+);
+$rk_ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+?>
+  <dialog class="pakej" id="pakej-cukai" aria-labelledby="pakej-h">
+    <div class="pakej-in">
+      <button type="button" class="pakej-x" aria-label="Tutup" data-en-aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow" data-ms="Ejen Cukai Berlesen" data-en="Licensed Tax Agent">Ejen Cukai Berlesen</p>
+      <h3 id="pakej-h" data-ms="Pilih pakej <em>hantar borang cukai</em>" data-en="Choose your <em>tax filing</em> package">Pilih pakej <em>hantar borang cukai</em></h3>
+      <p class="pakej-intro" data-ms="Ejen cukai berlesen rakan kami sediakan dan hantar borang cukai pendapatan anda kepada LHDN. Pilih ikut jenis pendapatan anda." data-en="Our partner licensed tax agents prepare and file your income tax return with LHDN. Choose based on your type of income.">Ejen cukai berlesen rakan kami sediakan dan hantar borang cukai pendapatan anda kepada LHDN. Pilih ikut jenis pendapatan anda.</p>
+      <div class="pakej-grid">
+      <?php foreach ( $rk_pakej as $k ) : $u = 'https://wa.me/' . $rk_wa . '?text='; ?>
+        <article class="pplan pplan-<?php echo esc_attr( $k['id'] ); ?>">
+          <span class="pplan-tag" data-ms="<?php echo esc_attr( $k['tag'][0] ); ?>" data-en="<?php echo esc_attr( $k['tag'][1] ); ?>"><?php echo esc_html( $k['tag'][0] ); ?></span>
+          <h4 data-ms="<?php echo esc_attr( $k['name'][0] ); ?>" data-en="<?php echo esc_attr( $k['name'][1] ); ?>"><?php echo esc_html( $k['name'][0] ); ?></h4>
+          <p class="pplan-price"><?php if ( $k['from'][0] ) : ?><small data-ms="<?php echo esc_attr( $k['from'][0] ); ?>" data-en="<?php echo esc_attr( $k['from'][1] ); ?>"><?php echo esc_html( $k['from'][0] ); ?></small> <?php endif; ?><b><?php echo esc_html( $k['price'] ); ?></b></p>
+          <p class="pplan-what" data-ms="<?php echo esc_attr( $k['what'][0] ); ?>" data-en="<?php echo esc_attr( $k['what'][1] ); ?>"><?php echo esc_html( $k['what'][0] ); ?></p>
+          <ul>
+          <?php foreach ( $k['pts'] as $pt ) : ?>
+            <li><?php echo $rk_ok; ?><span data-ms="<?php echo esc_attr( $pt[0] ); ?>" data-en="<?php echo esc_attr( $pt[1] ); ?>"><?php echo esc_html( $pt[0] ); ?></span></li>
+          <?php endforeach; ?>
+          </ul>
+          <a class="pplan-cta" href="<?php echo esc_url( $u . rawurlencode( $k['wa'][0] ) ); ?>" data-href-ms="<?php echo esc_url( $u . rawurlencode( $k['wa'][0] ) ); ?>" data-href-en="<?php echo esc_url( $u . rawurlencode( $k['wa'][1] ) ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.9A9 9 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.5-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg><span data-ms="Pilih Pakej Ini" data-en="Choose This Package">Pilih Pakej Ini</span></a>
+        </article>
+      <?php endforeach; ?>
+      </div>
+      <p class="pakej-note" data-ms="Tak pasti borang mana satu? WhatsApp kami dan kami bantu semak. Harga Borang B bergantung pada saiz dan kerumitan rekod bisnes anda." data-en="Not sure which form? WhatsApp us and we will help you check. Form B pricing depends on the size and complexity of your business records.">Tak pasti borang mana satu? WhatsApp kami dan kami bantu semak. Harga Borang B bergantung pada saiz dan kerumitan rekod bisnes anda.</p>
+    </div>
+  </dialog>
 </section>
 
 <?php
@@ -664,6 +717,14 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', init);
   addEventListener('load', init);
+})();
+(function () { // pop-up pakej ejen cukai: buka dari "Ketahui Lanjut"; tutup dengan X, Esc (asli <dialog>) atau klik di luar
+  var dlg = document.getElementById('pakej-cukai'), opener = document.querySelector('a[href="#pakej-cukai"]');
+  if (!dlg || !opener || typeof dlg.showModal !== 'function') return;
+  opener.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); document.documentElement.classList.add('pakej-open'); });
+  dlg.querySelector('.pakej-x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { document.documentElement.classList.remove('pakej-open'); opener.focus(); });
 })();
 (function () { // masalah aktif ikut scroll
   var list = document.querySelector('.steps');
