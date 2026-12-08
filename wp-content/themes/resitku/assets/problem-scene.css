@@ -1,0 +1,104 @@
+.problem { isolation:isolate; overflow:hidden; scroll-margin-top:92px; }
+.problem-layout {
+  max-width:1200px; margin:auto; display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap:clamp(32px, 5vw, 96px); row-gap:24px;
+  grid-template-areas:". copy" ". steps" ". pclose";
+}
+.problem-copy { grid-area:copy; }
+.problem .pclose { grid-area:pclose; }
+.problem h2 { font-size:clamp(30px, 3.3vw, 46px); text-wrap:initial; }
+.problem .intro { font-size:18px; }
+.problem .problem-scene {
+  position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+}
+.problem-scene-art {
+  width:min(100%, 1920px); aspect-ratio:16/9; position:relative; margin-inline:auto;
+  mask-image:linear-gradient(transparent 0%, rgb(0 0 0 / .15) 10%, rgb(0 0 0 / .45) 20%, rgb(0 0 0 / .8) 31%, #000 40%, #000 68%, transparent);
+}
+.problem-scene-photo { display:block; width:100%; height:auto; }
+.problem-scene::after {
+  position:absolute; inset:0; content:"";
+  background:linear-gradient(90deg, transparent 35%, rgb(250 249 239 / .18) 46%, rgb(250 249 239 / .91) 56%, rgb(250 249 239 / .98) 75%, var(--paper) 100%);
+}
+.problem-catch {
+  position:absolute; display:block; inset:0; width:100%; height:100%;
+}
+.problem .steps.live .pcard:not(.on) { opacity:.84; }
+/* masalah yang sudah "selesai": tajuk dicoret sahaja (tiada tanda ✓) */
+.problem .pcard.done h3 { color:#7a7560; text-decoration:line-through; text-decoration-color:rgb(168 115 0 / .55); text-decoration-thickness:1.5px; }
+/* hujung bahagian: bingkai pengimbas mengunci pada resit di tangan lelaki, kemudian kilat kamera */
+.problem-lock {
+  position:absolute; left:31.25%; top:26.9%; width:6.56%; height:17.6%; pointer-events:none;
+  --c:#FFC700; --l:20px; --t:3px;
+  background:
+    linear-gradient(var(--c),var(--c)) 0 0 / var(--l) var(--t), linear-gradient(var(--c),var(--c)) 0 0 / var(--t) var(--l),
+    linear-gradient(var(--c),var(--c)) 100% 0 / var(--l) var(--t), linear-gradient(var(--c),var(--c)) 100% 0 / var(--t) var(--l),
+    linear-gradient(var(--c),var(--c)) 0 100% / var(--l) var(--t), linear-gradient(var(--c),var(--c)) 0 100% / var(--t) var(--l),
+    linear-gradient(var(--c),var(--c)) 100% 100% / var(--l) var(--t), linear-gradient(var(--c),var(--c)) 100% 100% / var(--t) var(--l);
+  background-repeat:no-repeat; filter:drop-shadow(0 0 6px rgb(255 200 0 / .7));
+  opacity:0; transform:scale(2.2); transition:transform .45s cubic-bezier(.2,.9,.3,1.25), opacity .25s;
+}
+.problem.locked .problem-lock { opacity:1; transform:scale(1); }
+.problem-flash { position:absolute; inset:0; z-index:4; background:#fff; opacity:0; pointer-events:none; }
+.problem.flash .problem-flash { animation:problem-flash .6s ease-out; }
+@keyframes problem-flash { 0% { opacity:0; } 14% { opacity:.9; } 100% { opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .problem-lock { transition:none; } .problem.flash .problem-flash { animation:none; } }
+@media (max-width:900px) { .problem-lock, .problem-flash { display:none; } }
+
+/* Desktop: bahagian ni "dipaku" satu skrin. Halaman berhenti, scroll hanya menukar resit yang aktif. */
+@media(min-width:901px) {
+  .problem { padding:0; height:calc(100vh + 170vh); overflow:clip; } /* 170vh = jarak scroll untuk 6 resit */
+  .problem-in {
+    position:sticky; top:0; height:100vh; box-sizing:border-box; max-width:none; margin:0;
+    padding:clamp(96px, 12vh, 124px) 24px clamp(16px, 3vh, 36px);
+  }
+  .problem-layout { margin:0 auto; row-gap:clamp(10px, 1.6vh, 18px); }
+  .problem h2 { margin-top:10px; font-size:clamp(26px, min(2.7vw, 4.4vh), 36px); }
+  .problem .intro { margin-top:10px; font-size:clamp(15px, 2.1vh, 17px); line-height:1.55; }
+  .problem .steps { gap:clamp(10px, 1.7vh, 16px); margin-top:4px; }
+  .problem .pcard { padding:clamp(10px, 1.6vh, 14px) 16px clamp(10px, 1.6vh, 14px); grid-template-columns:36px 1fr; column-gap:14px; }
+  .problem .pcard .pi { width:36px; height:36px; }
+  .problem .pcard .pi svg { width:18px; height:18px; }
+  .problem .pcard h3 { font-size:16.5px; padding:0 84px 0 0; transition:padding .3s, border-color .3s; }
+  .problem .pcard p { margin-top:6px; max-height:64px; overflow:hidden; font-size:14.5px; line-height:1.45; transition:max-height .35s, margin .35s, opacity .3s; }
+  .problem .pcard::after { top:12px; }
+  /* resit yang tak aktif tinggal tajuk sahaja; penerangan terbuka pada resit aktif */
+  .problem .steps.live .pcard:not(.on) p { max-height:0; margin-top:0; opacity:0; }
+  
+  .problem .pclose { margin-top:clamp(8px, 1.6vh, 18px); padding-left:16px; font-size:clamp(15px, 2vh, 18px); line-height:1.5; }
+  .flood { height:60vh; }
+  /* tolak teks ke kanan supaya tak rapat dengan gambar */
+  .problem-copy, .problem .steps, .problem .pclose { margin-left:clamp(24px, 4vw, 72px); }
+}
+
+@media(max-width:900px) {
+  .problem { padding-top:0; }
+  .problem-layout {
+    grid-template-columns:minmax(0, 1fr); grid-template-areas:"copy" "steps" "pclose";
+    padding-top:16px; max-width:640px;
+  }
+  .problem .problem-scene {
+    position:relative; inset:auto; z-index:auto; grid-row:1; grid-column:1;
+    margin:-16px -24px 0; aspect-ratio:16/10;
+  }
+  .problem-scene-art { width:155%; margin:0; mask-image:none; }
+  .problem-scene::after { background:linear-gradient(transparent 75%, var(--paper)); }
+  .problem-copy { grid-row:2; }
+  .problem-layout .steps { grid-row:3; }
+  .problem-layout .pclose { grid-row:4; }
+  .problem .intro { font-size:17px; }
+}
+
+
+img[src$="receipts/aeon.webp"] { clip-path:polygon(8% 0,90.8% 0,100% 88%,100% 100%,0 100%,0 88%); }
+img[src$="receipts/alltech.webp"] { clip-path:polygon(5.5% 0,92% 0,99% 82%,100% 100%,0 100%,0 84%,2% 60%,1.8% 29%); }
+img[src$="receipts/fitnation.webp"] { clip-path:polygon(.6% 3.5%,40% 2.8%,95% 3%,96% 60%,99% 99.5%,1.5% 100%,0 90%,0 10%); }
+img[src$="receipts/klinik.webp"] { clip-path:polygon(1% 1%,55% 1.4%,94% 0,96.5% 99.5%,0 100%,.5% 45%); }
+img[src$="receipts/popular.webp"] { clip-path:polygon(.5% .7%,52% 1.5%,94% .9%,98% 1.5%,99% 99.5%,2% 100%,0 98%); }
+img[src$="receipts/restoran.webp"] { clip-path:polygon(4.5% 2.3%,77% 0,100% 96%,2.5% 99.3%,0 42%,0 22%); }
+.problem-catch[hidden] { display:none; }
+.catch-flight {
+  position:fixed; top:0; left:0; z-index:12; pointer-events:none;
+  height:auto; transform-origin:50% 84%; will-change:transform;
+  filter:drop-shadow(0 4px 5px rgb(60 40 20 / .18));
+}

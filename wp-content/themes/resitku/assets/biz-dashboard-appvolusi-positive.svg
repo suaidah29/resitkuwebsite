@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960"><title>appvolusi business dashboard — illustrative data</title><defs><style>text{font-family:Arial,sans-serif;fill:#202529} .muted{fill:#777b7c} .green{fill:#008368} .small{font-size:13px} .label{font-size:17px} .bold{font-weight:700}</style></defs><rect width="1600" height="960" fill="#f7f7f7"/>
+<rect x="0" y="0" width="60" height="960" rx="0" fill="#f8f8f8" stroke="#f8f8f8"/>
+<rect x="7" y="14" width="40" height="40" rx="12" fill="#ffda00" stroke="#ffda00"/>
+<text x="16" y="40" font-size="14" class="bold" >AP</text>
+<rect x="0" y="67" width="59" height="66" rx="10" fill="#fbf1bc" stroke="#fbf1bc"/>
+<path d="M20 93v-13l9-8 9 8v13h-6v-10h-6v10z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="114" font-size="10" class="" text-anchor="middle">Home</text>
+<path d="M20 173v-13l9-8 9 8v13h-6v-10h-6v10z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="194" font-size="10" class="" text-anchor="middle">Sales</text>
+<path d="M20 253v-13l9-8 9 8v13h-6v-10h-6v10z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="274" font-size="10" class="" text-anchor="middle">Purchases</text>
+<path d="M20 333v-13l9-8 9 8v13h-6v-10h-6v10z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="354" font-size="10" class="" text-anchor="middle">Banking</text>
+<path d="M20 413v-13l9-8 9 8v13h-6v-10h-6v10z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="434" font-size="10" class="" text-anchor="middle">Accounts</text>
+<path d="M20 493v-13l9-8 9 8v13h-6v-10h-6v10z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="514" font-size="10" class="" text-anchor="middle">e-Invois</text>
+<path d="M20 867h18v18H20z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="904" font-size="10" class="" text-anchor="middle">Settings</text>
+<circle cx="29" cy="935" r="18" fill="#e94086"/>
+<text x="22" y="942" font-size="20" class="" style="fill:white">A</text>
+<rect x="60" y="0" width="240" height="960" rx="0" fill="#f8f8f8" stroke="#f8f8f8"/>
+<text x="76" y="31" font-size="17" class="bold" >Home</text>
+<rect x="68" y="48" width="222" height="43" rx="12" fill="#fbf1bc" stroke="#fbf1bc"/>
+<text x="107" y="76" font-size="17" class="bold" >Dashboard</text>
+<path d="M81 65h13v12H81z" fill="none" stroke="#252a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="107" y="123" font-size="17" class="" >Income</text>
+<text x="265" y="123" font-size="22" class="muted" >+</text>
+<path d="M81 112h13v12H81z" fill="none" stroke="#20a978" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="107" y="170" font-size="17" class="" >Expenses</text>
+<text x="265" y="170" font-size="22" class="muted" >+</text>
+<path d="M81 159h13v12H81z" fill="none" stroke="#e73e64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="107" y="217" font-size="17" class="" >File Room</text>
+<path d="M81 206h13v12H81z" fill="none" stroke="#252a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="262" font-size="12" class="muted bold" >QUICK ACTIONS</text>
+<text x="106" y="301" font-size="17" class="" >New invoice</text>
+<text x="106" y="347" font-size="17" class="" >Record transfer</text>
+<path d="M81 286h13v16H81z" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 336h17m-4-4 4 4-4 4M96 344H80m4-4-4 4 4 4" fill="none" stroke="#24292b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="301" y="8" width="1290" height="73" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="323" y="50" font-size="20" class="" >◧</text>
+<text x="370" y="50" font-size="17" class="" >Dashboard</text>
+<circle cx="1420" cy="43" r="18" fill="#e94086"/>
+<text x="1413" y="50" font-size="20" class="" style="fill:white">A</text>
+<text x="1450" y="49" font-size="17" class="" >appvolusi</text>
+<text x="322" y="124" font-size="28" class="bold" >Dashboard</text>
+<text x="322" y="151" font-size="16" class="muted" >Approved income and expenses · December 2026</text>
+<rect x="1170" y="108" width="405" height="40" rx="12" fill="#f7f7f7" stroke="#e3e4e5"/>
+<rect x="1173" y="111" width="107" height="34" rx="9" fill="#fff" stroke="#e3e4e5"/>
+<text x="1185" y="134" font-size="14" class="" >This month</text>
+<text x="1293" y="134" font-size="14" class="muted" >Last month</text>
+<text x="1401" y="134" font-size="14" class="muted" >This year</text>
+<text x="1495" y="134" font-size="14" class="muted" >Custom</text>
+<rect x="322" y="175" width="1253" height="86" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<circle cx="364" cy="216" r="22" stroke="#e9eeeb" stroke-width="5" fill="none"/><circle cx="364" cy="216" r="22" stroke="#05b985" stroke-width="5" stroke-dasharray="100 139" fill="none" transform="rotate(-90 364 216)"/>
+<text x="356" y="222" font-size="19" class="green" >✓</text>
+<text x="403" y="211" font-size="19" class="bold" >FY 2026 year-end</text>
+<text x="591" y="211" font-size="16" class="muted" >14 of 19 done</text>
+<text x="403" y="237" font-size="14" class="muted" >The year ends on 31 Dec 2026. Next: Bank accounts reconciled · Receivables and payables reviewed</text>
+<rect x="1410" y="198" width="145" height="37" rx="10" fill="#fff" stroke="#e3e4e5"/>
+<text x="1424" y="222" font-size="14" class="" >Open checklist  ›</text>
+<rect x="322" y="280" width="407" height="124" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="340" y="314" font-size="17" class="muted" >↙  Income</text>
+<text x="340" y="351" font-size="28" class="bold green" >RM 128,450.00</text>
+<text x="340" y="381" font-size="13" class="green bold" >+18.4%</text>
+<text x="399" y="381" font-size="13" class="muted" >vs last month</text>
+<rect x="745" y="280" width="407" height="124" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="763" y="314" font-size="17" class="muted" >↗  Expenses</text>
+<text x="763" y="351" font-size="28" class="bold " >RM 76,280.00</text>
+<text x="763" y="381" font-size="13" class="green bold" >+6.2%</text>
+<text x="822" y="381" font-size="13" class="muted" >vs last month</text>
+<rect x="1168" y="280" width="407" height="124" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="1186" y="314" font-size="17" class="muted" >⚖  Net profit</text>
+<text x="1186" y="351" font-size="28" class="bold green" >RM 52,170.00</text>
+<text x="1186" y="381" font-size="13" class="green bold" >+42.2%</text>
+<text x="1245" y="381" font-size="13" class="muted" >vs last month</text>
+<text x="1446" y="313" font-size="13" class="muted" >40.6% margin</text>
+<text x="322" y="427" font-size="13" class="muted" >Accrual basis, from the ledger, as in Profit and loss: sales count when invoiced, bills when approved.</text>
+<text x="1104" y="427" font-size="13" class="" style="fill:#2454ce">Open Profit and loss</text>
+<rect x="322" y="450" width="850" height="480" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="340" y="484" font-size="20" class="bold" >Money in vs money out</text>
+<text x="340" y="508" font-size="13" class="muted" >Jan 2026 – Dec 2026</text>
+<circle cx="795" cy="480" r="5" fill="#008368"/>
+<text x="807" y="485" font-size="12" class="muted" >Money in</text>
+<circle cx="907" cy="480" r="5" fill="#f26c8b"/>
+<text x="919" y="485" font-size="12" class="muted" >Money out</text>
+<circle cx="1028" cy="480" r="5" fill="#2b53c7"/>
+<text x="1040" y="485" font-size="12" class="muted" >Net profit</text>
+<path d="M388 874H1152" stroke="#e7e8e9"/>
+<text x="376" y="878" font-size="11" class="muted" text-anchor="end">RM 0</text>
+<path d="M388 799H1152" stroke="#e7e8e9"/>
+<text x="376" y="803" font-size="11" class="muted" text-anchor="end">RM 35k</text>
+<path d="M388 724H1152" stroke="#e7e8e9"/>
+<text x="376" y="728" font-size="11" class="muted" text-anchor="end">RM 70k</text>
+<path d="M388 649H1152" stroke="#e7e8e9"/>
+<text x="376" y="653" font-size="11" class="muted" text-anchor="end">RM 105k</text>
+<path d="M388 574H1152" stroke="#e7e8e9"/>
+<text x="376" y="578" font-size="11" class="muted" text-anchor="end">RM 140k</text>
+<rect x="396" y="741.1428571428571" width="15" height="132.85714285714286" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="413" y="782.9285714285714" width="15" height="91.07142857142857" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="412" y="898" font-size="11" class="muted" text-anchor="middle">Jan</text>
+<rect x="461" y="727.2142857142858" width="15" height="146.78571428571428" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="478" y="776.9285714285714" width="15" height="97.07142857142857" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="477" y="898" font-size="11" class="muted" text-anchor="middle">Feb</text>
+<rect x="526" y="719.7142857142858" width="15" height="154.28571428571428" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="543" y="773.0714285714286" width="15" height="100.92857142857142" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="542" y="898" font-size="11" class="muted" text-anchor="middle">Mar</text>
+<rect x="591" y="703.6428571428571" width="15" height="170.35714285714286" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="608" y="764.9285714285714" width="15" height="109.07142857142857" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="607" y="898" font-size="11" class="muted" text-anchor="middle">Apr</text>
+<rect x="656" y="694" width="15" height="180" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="673" y="759.1428571428571" width="15" height="114.85714285714285" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="672" y="898" font-size="11" class="muted" text-anchor="middle">May</text>
+<rect x="721" y="678.5714285714286" width="15" height="195.42857142857144" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="738" y="751.4285714285714" width="15" height="122.57142857142857" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="737" y="898" font-size="11" class="muted" text-anchor="middle">Jun</text>
+<rect x="786" y="667.2142857142858" width="15" height="206.78571428571428" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="803" y="746.2857142857143" width="15" height="127.71428571428571" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="802" y="898" font-size="11" class="muted" text-anchor="middle">Jul</text>
+<rect x="851" y="657.5714285714286" width="15" height="216.42857142857142" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="868" y="740.0714285714286" width="15" height="133.92857142857144" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="867" y="898" font-size="11" class="muted" text-anchor="middle">Aug</text>
+<rect x="916" y="643.6428571428571" width="15" height="230.35714285714286" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="933" y="733" width="15" height="141" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="932" y="898" font-size="11" class="muted" text-anchor="middle">Sep</text>
+<rect x="981" y="634" width="15" height="240" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="998" y="725.7142857142858" width="15" height="148.28571428571428" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="997" y="898" font-size="11" class="muted" text-anchor="middle">Oct</text>
+<rect x="1046" y="641.5" width="15" height="232.5" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="1063" y="720.1428571428571" width="15" height="153.85714285714286" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="1062" y="898" font-size="11" class="muted" text-anchor="middle">Nov</text>
+<rect x="1111" y="598.75" width="15" height="275.25" rx="3" fill="#008368" stroke="#008368"/>
+<rect x="1128" y="710.5428571428572" width="15" height="163.45714285714286" rx="3" fill="#f26c8b" stroke="#f26c8b"/>
+<text x="1127" y="898" font-size="11" class="muted" text-anchor="middle">Dec</text>
+<path d="M412 832.2142857142857 L477 824.2857142857143 L542 820.6428571428571 L607 812.7142857142857 L672 808.8571428571429 L737 801.1428571428571 L802 794.9285714285714 L867 791.5 L932 784.6428571428571 L997 782.2857142857143 L1062 795.3571428571429 L1127 762.2071428571428" fill="none" stroke="#2b53c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="412" cy="832.2142857142857" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="477" cy="824.2857142857143" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="542" cy="820.6428571428571" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="607" cy="812.7142857142857" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="672" cy="808.8571428571429" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="737" cy="801.1428571428571" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="802" cy="794.9285714285714" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="867" cy="791.5" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="932" cy="784.6428571428571" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="997" cy="782.2857142857143" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="1062" cy="795.3571428571429" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<circle cx="1127" cy="762.2071428571428" r="4" fill="#2b53c7" stroke="white" stroke-width="2"/>
+<rect x="1188" y="450" width="387" height="218" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="1205" y="484" font-size="19" class="bold" >Expenses by category</text>
+<circle cx="1210" cy="513" r="4" fill="#008368"/>
+<text x="1221" y="518" font-size="12" class="" >Cost of sale</text>
+<text x="1557" y="518" font-size="12" class="" text-anchor="end">RM 48,000.00</text>
+<rect x="1221" y="525" width="211.43156790770846" height="4" rx="2" fill="#008368" stroke="#008368"/>
+<circle cx="1210" cy="548" r="4" fill="#4a72cf"/>
+<text x="1221" y="553" font-size="12" class="" >Payroll</text>
+<text x="1557" y="553" font-size="12" class="" text-anchor="end">RM 18,000.00</text>
+<rect x="1221" y="560" width="79.28683796539066" height="4" rx="2" fill="#4a72cf" stroke="#4a72cf"/>
+<circle cx="1210" cy="583" r="4" fill="#efba35"/>
+<text x="1221" y="588" font-size="12" class="" >Rent &amp; utilities</text>
+<text x="1557" y="588" font-size="12" class="" text-anchor="end">RM 6,500.00</text>
+<rect x="1221" y="595" width="28.63135815416885" height="4" rx="2" fill="#efba35" stroke="#efba35"/>
+<circle cx="1210" cy="618" r="4" fill="#f26c8b"/>
+<text x="1221" y="623" font-size="12" class="" >Marketing</text>
+<text x="1557" y="623" font-size="12" class="" text-anchor="end">RM 3,780.00</text>
+<rect x="1221" y="630" width="16.65023597273204" height="4" rx="2" fill="#f26c8b" stroke="#f26c8b"/>
+<rect x="1188" y="685" width="387" height="245" rx="12" fill="#fff" stroke="#e3e4e5"/>
+<text x="1205" y="717" font-size="19" class="bold" >Profit &amp; loss</text>
+<text x="1555" y="717" font-size="12" class="muted" text-anchor="end">December 2026</text>
+<text x="1205" y="754" font-size="14" class="bold " >Revenue</text>
+<text x="1555" y="754" font-size="14" class="bold " text-anchor="end">RM 128,450.00</text>
+<path d="M1205 766H1555" stroke="#e7e8e9"/>
+<text x="1205" y="790" font-size="14" class="" >Cost of sale</text>
+<text x="1555" y="790" font-size="14" class="" text-anchor="end">RM 48,000.00</text>
+<path d="M1205 802H1555" stroke="#e7e8e9"/>
+<text x="1205" y="826" font-size="14" class="bold " >Gross profit</text>
+<text x="1555" y="826" font-size="14" class="bold " text-anchor="end">RM 80,450.00</text>
+<path d="M1205 838H1555" stroke="#e7e8e9"/>
+<text x="1205" y="862" font-size="14" class="" >Operating expenses</text>
+<text x="1555" y="862" font-size="14" class="" text-anchor="end">RM 28,280.00</text>
+<path d="M1205 874H1555" stroke="#e7e8e9"/>
+<rect x="1200" y="876" width="363" height="31" rx="5" fill="#e5f7ef" stroke="#e5f7ef"/>
+<text x="1205" y="898" font-size="14" class="bold green" >Net profit · 40.6%</text>
+<text x="1555" y="898" font-size="14" class="bold green" text-anchor="end">RM 52,170.00</text>
+</svg>

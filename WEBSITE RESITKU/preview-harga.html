@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview rekaan Harga Resitku</title>
+<style>
+:root{color-scheme:light;--y:#FFC800;--ys:#FFD84D;--yd:#E5A800;--ink:#1c1c1c;--paper:#FFFDF5;--line:#ECE3C0;--f:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:#f4f1e6;line-height:1.5}
+.tag{position:sticky;top:0;z-index:10;display:flex;gap:8px;justify-content:center;padding:10px;background:#1c1c1c}
+.tag a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;border:1.5px solid #555}
+.tag a:hover,.tag a:focus-visible{background:var(--y);color:#111;border-color:var(--y);outline:none}
+.label{padding:22px 24px 0;max-width:1180px;margin:0 auto;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8a6a00}
+.sec{padding:56px 24px 72px;text-align:center}
+.sec h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.02em}
+.sec h2 em{font-style:normal;color:#8a6a00}
+.sec .sub{margin:10px auto 0;max-width:520px;color:#4a4638}
+.ck{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--y);fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none}
+.btn{display:block;padding:13px 20px;border-radius:99px;text-align:center;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:#fff;transition:.2s}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:#fff;outline:none}
+.btn.y{background:var(--y);border-color:var(--y)}
+.btn.y:hover,.btn.y:focus-visible{background:#fff;border-color:#fff;color:#111}
+
+/* A: gelap */
+#a{background:radial-gradient(ellipse 50% 40% at 50% 38%,rgba(255,200,0,.18),transparent 70%),#0b0b0c;color:#fff}
+#a .sub{color:#b9b3a0}#a h2 em{color:var(--y)}
+.ag{max-width:1100px;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:center;text-align:left}
+.ac{padding:30px 28px;border-radius:26px;background:linear-gradient(180deg,#151517,#0e0e0f);border:1px solid #2a2a2c}
+.ac h3{font-size:22px}.ac .for{margin-top:4px;color:#a8a28b;font-size:14px}
+.ac .pr{margin:20px 0;font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ac .pr small{font-size:15px;font-weight:600;color:#a8a28b;letter-spacing:0}
+.ac .btn{background:transparent;color:#fff;border-color:#444}.ac .btn:hover{background:#fff;color:#111}
+.ac ul{margin-top:22px;display:grid;gap:11px;font-size:15px;color:#d8d3c0}
+.ac li{display:flex;gap:10px;align-items:flex-start}
+.ac.pop{position:relative;padding:38px 28px;border-color:rgba(255,200,0,.7);background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(255,200,0,.3),transparent 70%),linear-gradient(180deg,#1d1808,#0e0e0f);box-shadow:0 0 60px rgba(255,200,0,.18)}
+.ac.pop .btn{background:var(--y);border-color:var(--y);color:#111;box-shadow:0 10px 28px rgba(255,200,0,.35)}
+.pill{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 16px;border-radius:99px;background:var(--y);color:#111;font-size:13px;font-weight:800}
+.abiz{max-width:1100px;margin:22px auto 0;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px 28px;border-radius:26px;border:1px dashed rgba(255,200,0,.55);background:rgba(255,200,0,.06);text-align:left}
+.abiz b{font-size:22px}.abiz .free{color:var(--y);font-weight:800}
+.abiz ul{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px;color:#d8d3c0;flex:1 1 380px}.abiz li{display:flex;gap:8px;align-items:center}
+.abiz .btn{width:auto;background:var(--y);border-color:var(--y);color:#111}
+
+/* B: jadual */
+#b{background:#fff}
+.bw{max-width:1100px;margin:40px auto 0;overflow-x:auto;border-radius:24px;border:1px solid var(--line);background:#fff;text-align:left}
+table{width:100%;min-width:760px;border-collapse:collapse}
+th,td{padding:14px 18px;text-align:center;border-bottom:1px solid #f1ead0}
+th:first-child,td:first-child{text-align:left;font-weight:600;width:30%}
+thead th{vertical-align:top;padding:26px 14px 22px;background:var(--paper)}
+thead .nm{font-weight:800;font-size:18px}.thp{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0 12px}.thp small{font-size:13px;font-weight:600;color:#6b6550}
+th.pop,td.pop{background:#FFF6CF}thead th.pop{background:var(--ys);position:relative}
+.bw .btn{padding:10px 14px;font-size:14px}
+tbody tr:hover td{background:#fffbea}tbody tr:hover td.pop{background:#FFEFA8}
+.yes{color:#0a7a3d;font-weight:800;font-size:18px}.no{color:#c9c3ad;font-size:18px}
+.grp td{background:#faf6e4!important;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a6a00;text-align:left}
+
+/* C: togol */
+#c{background:radial-gradient(ellipse 60% 45% at 50% 55%,rgba(255,200,0,.16),transparent 70%),#fff}
+.tog{display:inline-flex;margin-top:26px;padding:5px;border-radius:99px;background:#fff;border:1.5px solid #E8DFC0}
+.tog button{min-width:130px;min-height:44px;border:0;border-radius:99px;background:none;font:800 15px var(--f);color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--y)}.tog button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cg{max-width:1000px;margin:38px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+.cg[hidden]{display:none}
+.cc{overflow:hidden;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 30px rgba(120,80,0,.1);transition:transform .3s}
+.cc:hover{transform:translateY(-6px)}
+.cc .bar{height:10px;background:#E8DFC0}.cc.s .bar{background:var(--y)}.cc.p .bar{background:var(--ink)}
+.cc .in{padding:26px 24px 30px}
+.cc h3{font-size:22px}.cc .for{margin-top:4px;font-size:14px;color:#4a4638}
+.cc .pr{margin:16px 0 18px;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}.cc .pr small{font-size:15px;font-weight:600;color:#6b6550;letter-spacing:0}
+.cc ul{margin-top:20px;display:grid;gap:10px;font-size:15px}.cc li{display:flex;gap:10px;align-items:flex-start}
+.cc.s{box-shadow:0 22px 40px rgba(229,168,0,.3);border-color:var(--y)}
+.cc.s .btn{background:var(--y);border-color:var(--y)}
+.biz1{max-width:760px;margin:38px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:34px;border-radius:26px;text-align:left;color:#fff;background:radial-gradient(ellipse 70% 50% at 85% 0%,rgba(255,200,0,.34),transparent 70%),#111}
+.biz1[hidden]{display:none}.biz1 h3{font-size:30px}.biz1 .pr{margin:10px 0 16px;font-size:54px;font-weight:800;color:var(--y);letter-spacing:-.03em;line-height:1}
+.biz1 p{color:#c9c3ad;font-size:15px}.biz1 ul{display:grid;gap:11px;font-size:15px;align-content:center}.biz1 li{display:flex;gap:10px}
+.biz1 .btn{margin-top:20px;background:var(--y);border-color:var(--y);color:#111}
+@media(max-width:900px){.ag,.cg{grid-template-columns:1fr;max-width:460px}.biz1{grid-template-columns:1fr}.ac.pop{order:-1}}
+</style>
+</head>
+<body>
+<nav class="tag" aria-label="Pilih rekaan"><a href="#a">A · Gelap premium</a><a href="#b">B · Jadual perbandingan</a><a href="#c">C · Kad dengan togol</a></nav>
+
+<p class="label">Rekaan A</p>
+<section class="sec" id="a" aria-labelledby="ha">
+  <h2 id="ha">Pilih Pelan yang <em>Sesuai</em></h2>
+  <p class="sub">Mulakan percuma. Naik taraf bila perniagaan anda berkembang.</p>
+  <div class="ag" id="ag"></div>
+  <div class="abiz">
+    <div><b>Resitku Biz</b> <span class="free">· Percuma</span><p style="color:#b9b3a0;font-size:14px;margin-top:4px">Sistem akaun penuh untuk bisnes anda.</p></div>
+    <ul id="abz"></ul>
+    <a class="btn" href="#">Dapatkan Resitku Biz</a>
+  </div>
+</section>
+
+<p class="label">Rekaan B</p>
+<section class="sec" id="b" aria-labelledby="hb">
+  <h2 id="hb">Bandingkan <em>Semua Pelan</em></h2>
+  <p class="sub">Satu jadual, nampak terus apa yang anda dapat.</p>
+  <div class="bw" tabindex="0" role="region" aria-label="Jadual perbandingan pelan"><table id="bt"></table></div>
+</section>
+
+<p class="label">Rekaan C</p>
+<section class="sec" id="c" aria-labelledby="hc">
+  <h2 id="hc">Pilih Pelan yang <em>Sesuai</em></h2>
+  <div class="tog" role="group" aria-label="Jenis pelan"><button type="button" aria-pressed="true" data-t="i">Individu</button><button type="button" aria-pressed="false" data-t="b">Bisnes</button></div>
+  <div class="cg" id="cg"></div>
+  <div class="biz1" id="bz" hidden>
+    <div><p style="color:var(--y);font-weight:800;font-size:12px;letter-spacing:.16em">RESITKU BIZ · BARU</p><h3>Resitku Biz</h3><div class="pr">Percuma</div><p>Sistem akaun penuh untuk bisnes yang mahu semuanya di satu tempat.</p><a class="btn" href="#">Dapatkan Resitku Biz</a></div>
+    <ul id="bzl"></ul>
+  </div>
+</section>
+
+<script>
+var CK='<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var P={inc:'Akses Pendapatan',exp:'Akses Perbelanjaan',pl:'Laporan P&L Ringkas',doc:'Muat Naik Dokumen Tanpa Had',stor:'Storan Tanpa Had',news:'Berita Terkini',sup:'Sokongan Teknikal',plan:'Perundingan & Perancangan Cukai',file:'Penghantaran Cukai (tahun semasa)'};
+var PLANS=[
+ {n:'Pelan Percuma',f:'Individu & Perniagaan Kecil',p:0,c:'Mula Percuma',k:['inc','exp','pl','news','sup']},
+ {n:'Pelan Standard',f:'Individu & Perniagaan Kecil',p:169,c:'Langgan',pop:1,k:['inc','exp','pl','doc','stor','news','sup']},
+ {n:'Pelan Premium',f:'Individu, Perniagaan Kecil & Sederhana',p:699,c:'Langgan',k:['inc','exp','pl','doc','stor','news','sup','plan','file']}];
+var BIZ=['Hantar invois, nampak siapa dah bayar','Tahu apa yang anda berhutang, dan bila','Padankan penyata bank dengan buku','Laporan siap, akauntan pun senang','Urus e-Invois tanpa pening'];
+function li(t){return '<li>'+CK+'<span>'+t+'</span></li>'}
+function price(p){return p?'RM'+p+' <small>/ tahun</small>':'Percuma'}
+// A
+document.getElementById('ag').innerHTML=PLANS.map(function(x){return '<article class="ac'+(x.pop?' pop':'')+'">'+(x.pop?'<span class="pill">Popular</span>':'')+'<h3>'+x.n+'</h3><p class="for">'+x.f+'</p><div class="pr">'+price(x.p)+'</div><a class="btn" href="#">'+x.c+'</a><ul>'+x.k.map(function(k){return li(P[k])}).join('')+'</ul></article>'}).join('');
+document.getElementById('abz').innerHTML=BIZ.map(li).join('');
+// B
+var rows=[['Pendapatan & perbelanjaan',null],['Akses Pendapatan','inc'],['Akses Perbelanjaan','exp'],['Laporan P&L Ringkas','pl'],['Dokumen & storan',null],['Muat Naik Dokumen Tanpa Had','doc'],['Storan Tanpa Had','stor'],['Sokongan',null],['Berita Terkini','news'],['Sokongan Teknikal','sup'],['Cukai',null],['Perundingan & Perancangan Cukai','plan'],['Penghantaran Cukai (tahun semasa)','file']];
+var cols=PLANS.concat([{n:'Resitku Biz',p:0,c:'Dapatkan',biz:1,k:['inc','exp','pl','doc','stor','news','sup']}]);
+var h='<thead><tr><th scope="col"></th>'+cols.map(function(x){return '<th scope="col"'+(x.pop?' class="pop"':'')+'><div class="nm">'+x.n+(x.pop?' ★':'')+'</div><div class="thp">'+(x.p?'RM'+x.p+' <small>/ tahun</small>':'Percuma')+'</div><a class="btn'+(x.pop?' y':'')+'" href="#">'+x.c+'</a></th>'}).join('')+'</tr></thead><tbody>';
+rows.forEach(function(r){ if(!r[1]){h+='<tr class="grp"><td colspan="5">'+r[0]+'</td></tr>';return}
+ h+='<tr><td>'+r[0]+'</td>'+cols.map(function(x){var ok=x.k.indexOf(r[1])>-1;return '<td'+(x.pop?' class="pop"':'')+'>'+(ok?'<span class="yes" aria-label="Ada">✓</span>':'<span class="no" aria-label="Tiada">—</span>')+'</td>'}).join('')+'</tr>'});
+document.getElementById('bt').innerHTML=h+'</tbody>';
+// C
+var cls=['','s','p'];
+document.getElementById('cg').innerHTML=PLANS.map(function(x,i){var c=['f','s','p'][i];return '<article class="cc '+c+'"><div class="bar"></div><div class="in"><h3>'+x.n+'</h3><p class="for">'+x.f+'</p><div class="pr">'+price(x.p)+'</div><a class="btn" href="#">'+x.c+'</a><ul>'+x.k.map(function(k){return li(P[k])}).join('')+'</ul></div></article>'}).join('');
+document.getElementById('bzl').innerHTML=BIZ.map(li).join('');
+document.querySelectorAll('.tog button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.tog button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+ var biz=b.dataset.t==='b';document.getElementById('cg').hidden=biz;document.getElementById('bz').hidden=!biz;})});
+</script>
+</body>
+</html>

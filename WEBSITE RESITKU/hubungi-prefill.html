@@ -1,0 +1,11 @@
+<!-- Tampal pada halaman /hubungi (Elementor: widget HTML, atau footer/Custom Code halaman tu).
+     Isi kotak "Mesej" daripada ?mesej=... yang dihantar oleh butang "Hubungi Sokongan" (FAQ). -->
+<script>
+(function () {
+  var m = new URLSearchParams(location.search).get('mesej');
+  var box = document.querySelector('form textarea');
+  if (!m || !box || box.value) return; // jangan timpa apa yang pengguna dah taip
+  box.value = m;
+  box.dispatchEvent(new Event('input', { bubbles: true })); // supaya validasi/pembina pautan WhatsApp perasan
+})();
+</script>

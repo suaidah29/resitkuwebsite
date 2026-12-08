@@ -1,0 +1,119 @@
+/* Shared responsive layout for home, contact and legal pages. */
+:root { --page-gutter: clamp(16px, 3vw, 40px); }
+*, *::before, *::after { box-sizing: border-box; }
+nav .logo, nav .lang, nav .nav-toggle { flex-shrink: 0; }
+nav .links { min-width: 0; }
+nav .links a { overflow-wrap: anywhere; }
+nav.menu-open .links { max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+.wrap > *, .fstage > *, .offer-grid > *, .pgrid > *, .crow > *, .faq-layout > *, .footer-grid > *, .legal-layout > * { min-width: 0; }
+.plan, .ocard, .fcard, .ctext, .footer-column, .footer-brand, .faq-answer { overflow-wrap: anywhere; }
+.stores, .row, .chips, .csoc, .footer-social { flex-wrap: wrap; }
+body .contact .cform .btn { white-space: normal; text-align: center; }
+body .contact .direct a { overflow-wrap: anywhere; }
+input, textarea, select { min-width: 0; max-width: 100%; }
+.legal-document { overflow-wrap: anywhere; }
+.legal-document h2 { align-items: flex-start; }
+.legal-document h2 span { flex-shrink: 0; }
+.legal-document table { display: block; max-width: 100%; overflow-x: auto; }
+.legal-document img { max-width: 100%; height: auto; }
+.chatfab { right: max(16px,env(safe-area-inset-right)); bottom: max(16px,env(safe-area-inset-bottom)); }
+@media (min-width:961px) and (max-width:1200px) {
+  nav, nav.is-scrolled { padding-inline: 20px; gap: 16px; }
+  nav .links { gap: 16px; font-size: 14px; }
+  nav .cta { gap: 8px; }
+  nav .btn { padding: 12px 16px; font-size: 14px; white-space: nowrap; }
+  nav .logo img { height: 48px; }
+  .pgrid { gap: 18px; }
+  .plan-in { padding-inline: 20px; }
+  .footer-grid { gap: 32px; }
+}
+@media (max-width:960px) {
+  .faq-layout { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .faq-intro { position: static; }
+  .faq-lead { max-width: 650px; }
+  .legal-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .legal-aside { position: static; max-height: 280px; }
+  .hero .wrap { min-height: auto; }
+  .hero .copy { padding-top: 32px; }
+}
+/* Telefon/tablet: gambar lelaki + gerai jadi banner di atas, teks bermula di bawahnya (tak lagi tertutup kabur krim). */
+@media (max-width:960px) {
+  .hero { --hh: clamp(300px, 78vw, 520px); background: var(--paper); }
+  .hero::before {
+    inset: 0 0 auto 0; height: var(--hh);
+    background:
+      linear-gradient(180deg, rgb(255 253 245 / .75), rgb(255 253 245 / 0) 90px),
+      linear-gradient(180deg, transparent 55%, var(--paper) 100%),
+      url(hero-bg-amir.webp) 74% top / cover no-repeat;
+  }
+  .hero .wrap { padding-top: calc(var(--hh) - 124px); }
+}
+html { overflow-x: clip; } /* sama dengan body supaya telefon tak melebarkan viewport */
+@media (max-width:600px) {
+  .hero, .hero .wrap, .hero .copy { max-width: 100%; min-width: 0; }
+  .hero .lead { max-width: 100%; }
+  .hero .stores { gap: 10px; }
+  .hero .store { flex: 1 1 140px; min-width: 0; padding: 9px 12px; gap: 8px; }
+  .hero .store svg { flex: none; width: 26px; height: 26px; }
+  .hero .store small { font-size: 10px; white-space: nowrap; }
+  .hero .store b { font-size: 18px; white-space: nowrap; }
+  nav .lang button { min-width: 36px; min-height: 36px; }
+  .hero h1 { font-size: clamp(30px,8vw,44px); overflow-wrap: anywhere; }
+  .hero .lead { font-size: 16px; line-height: 1.6; }
+  .hero .badge { font-size: 11px; padding: 10px 14px; }
+  .solve, .offer, .pricing, .comm, .faq-section { padding-inline: var(--page-gutter); }
+  .fcard { padding: 16px; }
+  .plan-in { padding-inline: 22px; }
+  .pbiz { padding-inline: 22px; }
+  .footer-grid { gap: 28px 18px; }
+  .site-footer { padding-inline: var(--page-gutter); }
+  .footer-badges { width: 100%; }
+  .footer-bottom { overflow-wrap: anywhere; }
+  body .contact { padding: 110px 16px 64px; }
+  body .contact h1 { font-size: clamp(30px,8vw,40px); }
+  body .contact .intro { font-size: 16px; }
+  body .contact .cform { padding: 22px 16px; margin-top: 24px; border-radius: 20px; }
+  .legal-main { padding: 112px 16px 60px; }
+  .legal-heading h1 { font-size: clamp(30px,8vw,40px); }
+  .legal-document { padding: 4px 16px 24px; border-radius: 18px; }
+  .legal-document h2 { font-size: 20px; gap: 10px; }
+  .legal-search input, .chatfab-form input, .chatfab-form select, .chatfab-form textarea { font-size: 16px; }
+  .chatfab-card, .chatfab-form { max-width: calc(100vw - 32px); }
+  .chatfab-form { max-height: calc(100dvh - 100px); }
+}
+@media (max-width:360px) {
+  nav .cta { gap: 4px; }
+  nav .nav-toggle { margin-left: 2px; }
+  nav .lang button { min-width: 34px; }
+  .footer-grid { grid-template-columns: minmax(0,1fr); }
+  .footer-column:last-child { grid-column: auto; }
+  .plan-in, .pbiz { padding-inline: 16px; }
+  .faq-item summary { padding-inline: 14px; }
+  .faq-answer { padding-inline: 14px; }
+}
+/* Short desktop and landscape windows: keep the narrative readable in normal flow. */
+@media (min-width:901px) and (max-height:650px) {
+  .problem { height: auto; }
+  .problem .problem-in { position: relative; height: auto; min-height: 100svh; padding-top: 110px; }
+  .problem .steps.live .pcard:not(.on) p { max-height: none; opacity: 1; margin-top: 6px; }
+  .problem .pcard p { max-height: none; }
+  .problem-lock, .problem-flash { display: none; }
+}
+@media (max-height:650px) {
+  .demo-fx { --lw: min(760px,76vw,calc((100svh - 180px) * 1.1)); padding-top: 86px; }
+  .biz-hero { top: 82px; }
+  .biz-hero-t { font-size: 14px; }
+  .legal-aside { position: static; max-height: 260px; }
+}
+@media (min-width:1800px) {
+  .hero .wrap { max-width: 1680px; margin-inline: auto; }
+  .hero h1 { max-width: 780px; }
+}
+.content-page { max-width: 960px; margin: auto; min-height: 65svh; padding: 150px clamp(20px,4vw,48px) 80px; overflow-wrap: anywhere; }
+.content-page h1 { font-size: clamp(30px,5vw,52px); line-height: 1.2; margin-bottom: 24px; }
+.content-page h2 { font-size: clamp(22px,3vw,30px); margin: 32px 0 16px; }
+.content-page p { font-size: 17px; line-height: 1.8; margin: 0 0 24px; }
+.content-page .btn { white-space: normal; }
+.content-page .content-related { margin-top: 28px; font-size: 15px; }
+.content-related a { text-decoration: underline; }
+@media(max-width:600px) { .content-page { padding-top: 115px; } .content-page p { font-size: 16px; } }

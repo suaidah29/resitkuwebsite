@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview Heading Resitku</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Fraunces:ital,opsz,wght@1,9..144,700&family=Instrument+Serif:ital@1&family=Caveat:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--y:#FFC400;--o:#F59E0B}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;font-family:Manrope,sans-serif;background:#f4f1ea;color:var(--ink)}
+h1.page{font-size:18px;margin:0 0 24px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:20px}
+.card{background:linear-gradient(120deg,#fffdf6,#fdf1cf);border-radius:16px;padding:32px;box-shadow:0 1px 3px #0002}
+.card small{display:block;font:600 12px Manrope;color:#666;margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
+h2{margin:0;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-.02em}
+h2 span{display:inline-block}
+
+/* 1 marker highlight */
+.a span{background:linear-gradient(transparent 55%,var(--y) 55%,var(--y) 92%,transparent 92%);padding:0 6px}
+/* 2 gradient text */
+.b span{background:linear-gradient(90deg,#F59E0B,#EA580C);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 3 serif italic */
+.c span{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.15em;color:#D97706}
+/* 4 squiggle underline */
+.d span{position:relative;color:var(--ink)}
+.d span::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%23FFC400' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x}
+/* 5 soft pill */
+.e span{background:#FFE9A6;border-radius:999px;padding:0 .4em;color:#3b2a00}
+/* 6 Fraunces italic yellow w/ underline */
+.f span{font-family:Fraunces,serif;font-style:italic;font-weight:700;color:var(--ink);box-shadow:inset 0 -.28em 0 var(--y)}
+/* 7 handwritten */
+.g span{font-family:Caveat,cursive;font-size:1.3em;color:#D97706;transform:rotate(-2deg)}
+/* 8 Space Grotesk */
+.h span{font-family:'Space Grotesk',sans-serif;color:var(--o)}
+</style>
+</head>
+<body>
+<h1 class="page">Preview alternatif selain kotak hitam</h1>
+<div class="grid">
+<div class="card a"><small>1 · Marker highlight (font sama)</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card b"><small>2 · Teks gradient kuning-oren</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card c"><small>3 · Serif italic (Instrument Serif)</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card d"><small>4 · Garis bergelombang</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card e"><small>5 · Pill kuning lembut</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card f"><small>6 · Fraunces italic + garis kuning</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card g"><small>7 · Tulisan tangan (Caveat)</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+<div class="card h"><small>8 · Space Grotesk oren</small><h2>Segalanya Bermula Dengan<br><span>Resit Yang Tersusun</span></h2></div>
+</div>
+</body>
+</html>

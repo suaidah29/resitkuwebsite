@@ -1,0 +1,29 @@
+/* Scroll-controlled receipt scene, shared with the standalone preview. */
+.rain { display:block; min-height:0; padding:140px 28px 60px; }
+.problem-layout { max-width:1240px; margin:auto; display:grid; grid-template-columns:1fr 1.08fr; align-items:center; gap:20px; }
+.rain .msg { padding:30px 0; text-align:left; background:none; border-radius:0; }
+.rain .msg h2 { font-size:clamp(38px,4.5vw,64px); line-height:1.1; }
+.rain .lead { margin:0; font-size:18px; }
+.problem-scene { position:relative; isolation:isolate; aspect-ratio:1/1.15; width:100%; max-width:650px; margin:auto; }
+.problem-scene::before { content:""; position:absolute; inset:18% 0 4%; border-radius:50%; background:radial-gradient(ellipse,#ffe28a 0%,#fff3c9 50%,#fff9e9 68%,transparent 70%); z-index:-1; }
+.problem-person { position:absolute; width:94%; height:96%; left:3%; bottom:0; object-fit:contain; object-position:center bottom; z-index:2; transform-origin:50% 90%; filter:drop-shadow(0 16px 18px #79581b14); -webkit-mask-image:linear-gradient(#000 90%,transparent 100%); mask-image:linear-gradient(#000 90%,transparent 100%); }
+.problem-scene .layer { overflow:hidden; z-index:1; }
+.problem-scene #near { z-index:3; }
+.problem-scene .rc { animation:none; opacity:0; top:0; left:0; filter:drop-shadow(0 6px 7px #65553324); will-change:transform; }
+.problem-scene .rc img { width:100%; height:auto; border-radius:0; }
+/* Trace the actual paper edges so the photographed tabletop stays hidden. */
+img[src$="receipts/aeon.webp"] { clip-path:polygon(8% 0,90.8% 0,100% 88%,100% 100%,0 100%,0 88%); }
+img[src$="receipts/alltech.webp"] { clip-path:polygon(5.5% 0,92% 0,99% 82%,100% 100%,0 100%,0 84%,2% 60%,1.8% 29%); }
+img[src$="receipts/fitnation.webp"] { clip-path:polygon(.6% 3.5%,40% 2.8%,95% 3%,96% 60%,99% 99.5%,1.5% 100%,0 90%,0 10%); }
+img[src$="receipts/klinik.webp"] { clip-path:polygon(1% 1%,55% 1.4%,94% 0,96.5% 99.5%,0 100%,.5% 45%); }
+img[src$="receipts/popular.webp"] { clip-path:polygon(.5% .7%,52% 1.5%,94% .9%,98% 1.5%,99% 99.5%,2% 100%,0 98%); }
+img[src$="receipts/restoran.webp"] { clip-path:polygon(4.5% 2.3%,77% 0,100% 96%,2.5% 99.3%,0 42%,0 22%); }
+@media(max-width:760px) {
+  .rain { padding:125px 22px 30px; }
+  .problem-layout { grid-template-columns:1fr; gap:0; }
+  .rain .msg { text-align:center; padding:10px 0 0; }
+  .rain .msg h2 { font-size:clamp(35px,8vw,52px); }
+  .rain .lead { margin:auto; font-size:16px; max-width:500px; }
+  .problem-scene { max-width:490px; aspect-ratio:1/1.12; }
+}
+@media(prefers-reduced-motion:reduce) { .problem-scene .rc { will-change:auto; } }

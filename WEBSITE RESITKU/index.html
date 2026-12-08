@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resitku – Cara lebih bijak urus duit anda</title>
+<style>
+  :root {
+    --yellow: #FFC800;
+    --yellow-dark: #E5A800;
+    --ink: #1c1c1c;
+    --cream: #FFF8DC;
+    --edge:#F1D675; --muted:#5a5232;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); color: var(--ink); background: #fff; }
+  a { color: inherit; text-decoration: none; }
+
+  .hero {
+    position: relative; overflow: hidden; min-height: 100vh;
+    background:
+      radial-gradient(ellipse 60% 70% at 70% 45%, #FFF3C4 0%, rgba(255,243,196,0) 70%),
+      linear-gradient(180deg, #fff 0%, #FFFBEA 100%);
+  }
+  /* swoosh lines */
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border: 10px solid var(--yellow); border-radius: 50%;
+    pointer-events: none; opacity: .9;
+  }
+  .hero::before { width: 360px; height: 360px; left: -150px; bottom: -190px; }
+  .hero::after  { width: 900px; height: 500px; right: -420px; bottom: 40px; border-width: 12px; border-color: var(--yellow) transparent transparent transparent; transform: rotate(-18deg); }
+
+  /* nav */
+  nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+        max-width: 1280px; margin: 0 auto; padding: 28px 40px; }
+  .logo { display: flex; align-items: center; }
+  .logo img { height: 52px; width: auto; display: block; }
+  .links { display: flex; gap: 44px; font-weight: 500; font-size: 18px; }
+  .links a { padding-bottom: 6px; border-bottom: 3px solid transparent; }
+  .links a.active { color: var(--yellow-dark); border-color: var(--yellow); font-weight: 600; }
+  .links a:hover { color: var(--yellow-dark); }
+  .cta { display: flex; gap: 14px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 18px; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid var(--ink); background: #fff; }
+  .btn-yellow { background: var(--yellow); box-shadow: 0 6px 16px rgba(255,200,0,.4); }
+
+  /* layout */
+  .wrap { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 20px 40px 0;
+          display: grid; grid-template-columns: 1fr 1.15fr; align-items: end; min-height: calc(100vh - 110px); }
+  .copy { align-self: center; padding-bottom: 60px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .logo3d { position: relative; width: 100%; max-width: 620px; aspect-ratio: 1600 / 1100; touch-action: pan-y; }
+  .logo3d img, .logo3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tagline { font-size: clamp(20px, 2vw, 28px); font-weight: 500; margin-top: 6px; }
+  .pill { display: inline-block; margin-top: 26px; padding: 14px 28px; border: 1.5px solid #F1D675; background: #FFFDF2;
+          border-radius: 22px; font-size: 21px; line-height: 1.3; max-width: 490px; text-align: center; }
+
+  .feats { display: flex; margin-top: 32px; max-width: 500px; }
+  .feat { flex: 1; text-align: center; font-size: 18px; line-height: 1.2; padding: 0 6px; }
+  .feat + .feat { border-left: 1px solid #E8DFC0; }
+  .ico { width: 70px; height: 70px; margin: 0 auto 8px; border-radius: 20px; background: linear-gradient(145deg,#FFF6CF,#FFE88A);
+         display: grid; place-items: center; box-shadow: inset 0 0 0 2px #fff, 0 4px 10px rgba(229,168,0,.2); }
+  .ico svg { width: 38px; height: 38px; stroke: var(--yellow-dark); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .stores { display: flex; gap: 18px; margin-top: 36px; flex-wrap: wrap; }
+  .store { display: flex; align-items: center; gap: 10px; background: #000; color: #fff; padding: 9px 20px; border-radius: 10px; border: 1px solid #555; }
+  .store svg { width: 30px; height: 30px; }
+  .store small { display: block; font-size: 11px; line-height: 1; }
+  .store b { display: block; font-size: 22px; line-height: 1.1; font-weight: 600; }
+
+  /* trust / social proof */
+  .trust { position:relative; z-index:3; text-align:center; color:#fff; padding:clamp(64px,9vw,110px) 24px;
+    background:radial-gradient(ellipse 60% 80% at 50% 0%, #2a2208 0%, #000 70%); }
+  .trust .eyebrow { font-size:clamp(13px,1.4vw,17px); font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--yellow); }
+  .trust .num { font-size:clamp(72px,16vw,190px); font-weight:800; line-height:1; letter-spacing:-.03em; margin:18px 0 10px; font-variant-numeric:tabular-nums;
+    background:linear-gradient(90deg,#FFC800,#FFF3C4); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .trust .desc { font-size:clamp(17px,2vw,26px); line-height:1.5; color:#a8a8a8; max-width:620px; margin:0 auto; }
+  .trust .stores { justify-content:center; margin-top:40px; }
+  .trust .store { border-color:#888; transition:transform .15s, border-color .15s; }
+  .trust .store:hover { transform:translateY(-2px); border-color:#fff; }
+  .trust .store:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+
+  /* visual */
+  .visual { position: relative; align-self: end; justify-self: center; width: 100%; max-width: 760px; }
+  .visual > img { display: block; width: 100%; height: auto; position: relative; z-index: 2; filter: drop-shadow(0 20px 30px rgba(120,80,0,.18)); }
+  .float { position: absolute; z-index: 3; width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center;
+           background: linear-gradient(145deg,#fff,#FFF1B8); box-shadow: 0 14px 30px rgba(229,168,0,.28), inset 0 0 0 3px #fff;
+           animation: bob 5s ease-in-out infinite; }
+  .float svg { width: 52px; height: 52px; stroke: var(--yellow-dark); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .f1 { left: -2%;  top: 12%; }
+  .f2 { left: -6%;  top: 42%; width: 84px; height: 84px; animation-delay: -1.5s; }
+  .f3 { right: -2%; top: 4%;  animation-delay: -3s; }
+  .f4 { right: -4%; top: 58%; animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-12px); } }
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+
+  /* responsive */
+  @media (max-width: 960px) {
+    .links { display: none; }
+    .wrap { grid-template-columns: 1fr; text-align: center; padding: 0 24px; }
+    .copy { padding-bottom: 20px; }
+    .pill, .feats { margin-left: auto; margin-right: auto; }
+    .stores { justify-content: center; }
+    .float { display: none; }
+    nav { padding: 20px 24px; }
+    .logo img { height: 40px; }
+    .logo3d { margin: 0 auto; }
+    .btn { padding: 10px 16px; font-size: 15px; white-space: nowrap; }
+    .btn svg { display: none; }
+  }
+
+  /* ---- hujan resit + masalah ---- */
+  .tag { display:inline-block; padding:9px 20px; border:1.5px solid var(--edge); background:#FFFDF2; border-radius:999px; font-size:15px; font-weight:600; color:#8a6a00; }
+  h2 { font-size:clamp(36px,5.4vw,68px); line-height:1.05; letter-spacing:-.025em; font-weight:800; margin:22px 0 18px; }
+  h2 em { font-style:normal; background:linear-gradient(transparent 64%,var(--yellow) 64%); padding:0 .08em; }
+  .lead { font-size:clamp(17px,1.5vw,21px); line-height:1.55; color:var(--muted); max-width:580px; margin:0 auto; }
+
+  /* ---- 1. hujan resit = kekacauan ---- */
+  .rain { position:relative; margin-top:-90px; min-height:105vh; overflow:hidden; display:grid; place-items:center; padding:140px 28px 100px;
+    background:linear-gradient(180deg,#FFFBEA 0%,#fff 80%);
+    -webkit-mask:linear-gradient(180deg,transparent 0,#000 140px); mask:linear-gradient(180deg,transparent 0,#000 140px); }
+  .layer { position:absolute; inset:0; pointer-events:none; }
+  .msg { position:relative; z-index:3; text-align:center; max-width:780px; padding:56px 40px; border-radius:48px;
+         background:radial-gradient(closest-side,rgba(255,251,234,.97) 55%,rgba(255,251,234,0)); }
+  .rc { position:absolute; top:0; left:var(--x); width:var(--w); opacity:var(--o);
+        filter:blur(var(--b)) drop-shadow(0 10px 14px rgba(160,110,0,.22)); animation:fall var(--t) linear var(--dl) infinite; will-change:transform; }
+  .rc img { display:block; width:100%; height:auto; border-radius:3px; }
+  @keyframes fall {
+    from { transform:translate3d(0,-30vh,0) rotate(var(--r0)); }
+    50%  { transform:translate3d(calc(var(--dx) * -.5),55vh,0) rotate(calc((var(--r0) + var(--r1)) / 2)); }
+    to   { transform:translate3d(var(--dx),135vh,0) rotate(var(--r1)); }
+  }
+  .paused .rc { animation-play-state:paused; }
+
+  /* ---- 2. tiga punca ---- */
+  .causes { max-width:1200px; margin:0 auto; padding:30px 40px 0; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .c { background:#fff; border:1.5px solid var(--edge); border-radius:32px; padding:30px; box-shadow:0 18px 40px rgba(229,168,0,.14), inset 0 0 0 4px #FFFDF2; }
+  .story .ico { width:64px; height:64px; border-radius:20px; background:linear-gradient(145deg,#FFF6CF,#FFE88A); display:grid; place-items:center; box-shadow:inset 0 0 0 2px #fff, 0 4px 10px rgba(229,168,0,.2); }
+  .story .ico svg { width:32px; height:32px; stroke:var(--yellow-dark); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .c h3 { font-size:23px; font-weight:700; letter-spacing:-.01em; margin:20px 0 8px; }
+  .c p { font-size:16px; line-height:1.55; color:var(--muted); }
+
+  /* ---- 3. sebelum / selepas ---- */
+  .fix { max-width:1200px; margin:0 auto; padding:clamp(80px,10vw,130px) 40px 120px; }
+  .fix .head { text-align:center; margin-bottom:clamp(40px,5vw,64px); }
+  .ba { display:grid; grid-template-columns:1fr 70px 1fr; gap:0; align-items:center; }
+  .panel { border-radius:32px; padding:30px; min-height:360px; position:relative; overflow:hidden; }
+  .before { background:#F3EFE2; border:1.5px dashed #cfc59a; }
+  .after { background:#fff; border:1.5px solid var(--edge); box-shadow:0 22px 50px rgba(229,168,0,.2), inset 0 0 0 4px #FFFDF2; }
+  .lbl { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.12em; padding:6px 14px; border-radius:99px; }
+  .before .lbl { background:#e4dcbc; color:#6b6338; } .after .lbl { background:var(--yellow); }
+  .pile { position:absolute; inset:70px 20px 20px; }
+  .pile .s { position:absolute; width:clamp(86px,13vw,128px); height:auto; border-radius:3px; box-shadow:0 8px 16px rgba(0,0,0,.2); left:var(--x); top:var(--y); transform:rotate(var(--r)); }
+  .arrow { display:grid; place-items:center; }
+  .arrow span { width:54px; height:54px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; box-shadow:0 6px 16px rgba(255,200,0,.45); }
+  .arrow svg { width:26px; height:26px; stroke:var(--ink); fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .row { display:flex; align-items:center; gap:14px; padding:14px 0; border-top:1px solid #F4EBC4; }
+  .row:first-of-type { margin-top:18px; }
+  .row .t { flex:1; min-width:0; } .row strong { display:block; font-size:16px; } .row small { font-size:13px; color:var(--muted); }
+  .row b { font-variant-numeric:tabular-nums; }
+  .chip { font-size:12px; font-weight:700; background:#FFF3C4; color:#8a6a00; padding:4px 11px; border-radius:99px; white-space:nowrap; }
+  .tick { width:26px; height:26px; border-radius:50%; background:var(--yellow); display:grid; place-items:center; flex:none; }
+  .tick svg { width:15px; height:15px; stroke:var(--ink); fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .outs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px; }
+  .o { display:flex; gap:14px; align-items:center; padding:20px 22px; background:#FFFDF2; border:1.5px solid var(--edge); border-radius:24px; }
+  .o strong { display:block; font-size:18px; margin-bottom:2px; } .o small { font-size:14px; color:var(--muted); line-height:1.4; }
+  @media (max-width:900px) { .outs { grid-template-columns:1fr; } }
+  .story .btn { display:inline-flex; align-items:center; gap:10px; margin-top:48px; padding:16px 32px; border-radius:999px; font-weight:700; font-size:18px; background:var(--yellow);
+         box-shadow:0 6px 16px rgba(255,200,0,.4); text-decoration:none; color:inherit; transition:transform .15s; }
+  .story .btn:hover { transform:translateY(-2px); } .story .cta { text-align:center; }
+  .note { text-align:center; margin-top:18px; font-size:12px; color:#9a916b; }
+
+  .pop { opacity:0; transform:translateY(36px) scale(.96); transition:opacity .6s ease, transform .8s cubic-bezier(.34,1.56,.64,1); transition-delay:var(--d,0s); }
+  .pop.on { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .rc { animation:none; transform:translateY(var(--y)) rotate(var(--r0)); } .pop { opacity:1; transform:none; transition:none; } }
+  @media (max-width:900px) { .causes { grid-template-columns:1fr; padding-inline:22px; } .fix { padding-inline:22px; } .ba { grid-template-columns:1fr; gap:14px; } .arrow { transform:rotate(90deg); padding:6px 0; } }
+</style>
+<link rel="stylesheet" href="assets/problem-scene.css">
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Utama">
+    <a class="logo" href="#">
+      <img src="assets/logo-nav.png" alt="Resitku" width="1600" height="790">
+    </a>
+    <div class="links">
+      <a class="active" href="#">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#security">Security</a>
+      <a href="#support">Support</a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-outline" href="#">Log In</a>
+      <a class="btn btn-yellow" href="#">Get Started
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="copy">
+      <h1 class="sr-only">Resitku – Mudah dan Selamat</h1>
+      <div class="logo3d" id="logo3d">
+        <img src="assets/logo.png" alt="" width="1600" height="974"><!-- fallback jika WebGL tak tersedia -->
+      </div>
+      <p class="tagline">The smarter way to move your money</p>
+      <p class="pill">From fast transfers to airtime, bills and savings – you’ve got it all in one app</p>
+
+      <div class="feats" id="features">
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></div>Instant<br>Transfers</div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></div>Pay<br>Bills</div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 20v-6M11 20V10M17 20V4M14 7l3-3 3 3"/></svg></div>Track<br>Expenses</div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 11c0-3 3-5 7-5s7 2 7 5c0 2-1 3-2 4v3h-3v-1h-4v1H7v-3c-1-1-2-2-2-4zM3 10h2M15 9h.01"/></svg></div>Grow<br>Your Savings</div>
+      </div>
+
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/my/app/resitku/id6443491787" target="_blank" rel="noopener" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.800-.8-3-.8-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.200 0 2-1.100 2.800-2.200.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.900zM14.100 5.700c.6-.8 1.100-1.900.9-3-.9 0-2.100.6-2.800 1.400-.6.700-1.100 1.800-1 2.900 1.100.1 2.200-.5 2.900-1.300z"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.resitku.resitku" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24"><path fill="#00D7FE" d="M3 2.500v19l10-9.500z"/><path fill="#00F076" d="M3 2.500 16.500 10 13 12z"/><path fill="#FF3A44" d="M3 21.500 16.500 14 13 12z"/><path fill="#FFD500" d="M16.500 10 21 12.500c.8.500.8 1.500 0 2L16.500 14 13 12z"/></svg>
+          <span><small>GET IT ON</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="float f1"><svg viewBox="0 0 24 24"><path d="M5 20v-6M11 20V10M17 20V4"/></svg></div>
+      <div class="float f2"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M6 15h4"/></svg></div>
+      <div class="float f3"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></div>
+      <div class="float f4"><svg viewBox="0 0 24 24"><path d="M5 11c0-3 3-5 7-5s7 2 7 5c0 2-1 3-2 4v3h-3v-1h-4v1H7v-3c-1-1-2-2-2-4zM3 10h2M15 9h.01"/></svg></div>
+      <img src="assets/hero-man.png" alt="Lelaki tersenyum menunjukkan aplikasi Resitku" width="1312" height="1199">
+    </div>
+  </div>
+</header>
+
+<section class="trust" aria-labelledby="trust-num">
+  <p class="eyebrow">Dipercayai di seluruh Malaysia</p>
+  <p class="num" id="trust-num">20,000+</p>
+  <p class="desc">perniagaan mempercayai Resitku untuk uruskan kewangan mereka.</p>
+  <div class="stores">
+    <a class="store" href="https://apps.apple.com/my/app/resitku/id6443491787" target="_blank" rel="noopener" aria-label="Download on the App Store">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9-.7 0-1.800-.8-3-.8-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.200 0 2-1.100 2.800-2.200.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.900zM14.100 5.700c.6-.8 1.100-1.900.9-3-.9 0-2.100.6-2.800 1.400-.6.700-1.100 1.800-1 2.900 1.100.1 2.200-.5 2.900-1.300z"/></svg>
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.resitku.resitku" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+      <svg viewBox="0 0 24 24"><path fill="#00D7FE" d="M3 2.500v19l10-9.500z"/><path fill="#00F076" d="M3 2.500 16.500 10 13 12z"/><path fill="#FF3A44" d="M3 21.500 16.500 14 13 12z"/><path fill="#FFD500" d="M16.500 10 21 12.500c.8.500.8 1.500 0 2L16.500 14 13 12z"/></svg>
+      <span><small>GET IT ON</small><b>Google Play</b></span>
+    </a>
+  </div>
+</section>
+
+<main class="story">
+<!-- 1. KEKACAUAN -->
+<section class="rain" id="rain" aria-labelledby="h1">
+  <div class="problem-layout">
+  <div class="msg">
+    <span class="tag">Semuanya bermula dengan resit</span>
+    <h2 id="h1">Perniagaan makin sibuk. <em>Resit makin bersepah.</em></h2>
+    <p class="lead">Resit yang terurus ialah asas akaun yang kemas. Dan akaun yang kemas membuka jalan kepada tuntutan cukai dan pinjaman perniagaan.</p>
+  </div>
+  <div class="problem-scene" role="img" aria-label="Peniaga lelaki berwajah rungsing memegang dan cuba menangkap resit yang jatuh">
+    <div class="layer" id="far" aria-hidden="true"></div>
+    <div class="layer" id="mid" aria-hidden="true"></div>
+    <img class="problem-person" src="assets/problem-man.png" alt="" width="1122" height="1402" decoding="async">
+    <div class="layer" id="near" aria-hidden="true"></div>
+  </div>
+  </div>
+</section>
+
+<!-- 2. PUNCA -->
+<div class="causes">
+  <article class="c pop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span>
+    <h3>1. Resit tidak terurus</h3><p>Resit kertas terselit, pudar atau hilang. Bila perlukan bukti perbelanjaan, tiada yang boleh ditunjukkan.</p></article>
+  <article class="c pop" style="--d:.1s"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 20v-6M11 20V10M17 20V4M14 7l3-3 3 3"/></svg></span>
+    <h3>2. Akaun tidak lengkap</h3><p>Tanpa resit yang teratur, rekod akaun berlubang. Peniaga tanpa latar belakang perakaunan sukar tahu kos sebenar dan untung perniagaan.</p></article>
+  <article class="c pop" style="--d:.2s"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M8 16h3M14 12l3 4M17 12l-3 4"/></svg></span>
+    <h3>3. Peluang terlepas</h3><p>Perbelanjaan layak tuntut cukai tertinggal, dan permohonan pinjaman sukar kerana rekod tidak meyakinkan.</p></article>
+</div>
+
+<!-- 3. PENYELESAIAN -->
+<section class="fix" aria-labelledby="h3">
+  <div class="head">
+    <span class="tag pop">Resit terurus, perniagaan bersedia</span>
+    <h2 id="h3" class="pop" style="--d:.08s">Mula dengan resit, <em>buka lebih banyak peluang.</em></h2>
+    <p class="lead pop" style="--d:.16s">Simpan setiap resit di Resitku. Daripadanya, rekod perniagaan anda tersusun dan lebih bersedia untuk tuntutan cukai serta permohonan pinjaman.</p>
+  </div>
+
+  <div class="ba">
+    <div class="panel before pop"><span class="lbl">SEBELUM</span>
+      <div class="pile" aria-hidden="true">
+        <img class="s" src="assets/receipts/klinik.webp" alt="" style="--x:6%;--y:6%;--r:-12deg">
+        <img class="s" src="assets/receipts/popular.webp" alt="" style="--x:32%;--y:18%;--r:9deg">
+        <img class="s" src="assets/receipts/alltech.webp" alt="" style="--x:58%;--y:2%;--r:18deg">
+        <img class="s" src="assets/receipts/fitnation.webp" alt="" style="--x:12%;--y:40%;--r:-5deg">
+        <img class="s" src="assets/receipts/restoran.webp" alt="" style="--x:44%;--y:42%;--r:-20deg">
+        <img class="s" src="assets/receipts/aeon.webp" alt="" style="--x:70%;--y:34%;--r:6deg">
+      </div>
+    </div>
+    <div class="arrow pop" style="--d:.15s" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></div>
+    <div class="panel after pop" style="--d:.2s"><span class="lbl">SELEPAS DENGAN RESITKU</span>
+      <div class="row"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div class="t"><strong>Bekalan Bahan Mentah</strong><small>Resit disimpan</small></div><span class="chip">Kos Jualan</span><b>RM 320.00</b></div>
+      <div class="row"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div class="t"><strong>Bil Elektrik Kedai</strong><small>Resit disimpan</small></div><span class="chip">Utiliti</span><b>RM 84.00</b></div>
+      <div class="row"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div class="t"><strong>Minyak Penghantaran</strong><small>Resit disimpan</small></div><span class="chip">Pengangkutan</span><b>RM 60.00</b></div>
+      <div class="row"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div class="t"><strong>Semua resit bulan ini</strong><small>Tersusun mengikut kategori</small></div><span class="chip">Rekod</span><b>Lengkap</b></div>
+    </div>
+  </div>
+
+  <div class="outs">
+    <div class="o pop"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Tuntut cukai</strong><small>Bukti perbelanjaan sedia bila diperlukan</small></div></div>
+    <div class="o pop" style="--d:.1s"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Mohon pinjaman</strong><small>Rekod kewangan lebih meyakinkan</small></div></div>
+    <div class="o pop" style="--d:.2s"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Berurusan dengan akauntan</strong><small>Serah rekod yang kemas, bukan timbunan kertas</small></div></div>
+  </div>
+
+  <div class="cta pop"><a class="btn" href="#">Mulakan sekarang
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+  <p class="note">Contoh paparan ilustrasi. Resitku membantu menyusun rekod; kelulusan pinjaman dan kelayakan tuntutan cukai bergantung pada pihak berkenaan, dan ia bukan pengganti nasihat akauntan atau cukai.</p>
+</section>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+
+const box = document.getElementById("logo3d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+try {
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.setAttribute("aria-hidden", "true");
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  const W = 4.6, PW = 3.7, PH = PW * 974 / 1600; // lebar dilihat, saiz plane logo
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+  const key = new THREE.PointLight(0xfff1c0, 30, 20); key.position.set(-2, 2, 4); scene.add(key);
+  const rim = new THREE.PointLight(0xffc800, 18, 20); rim.position.set(3, -1, 3); scene.add(rim);
+
+  const group = new THREE.Group(); scene.add(group);
+
+  // syiling emas terapung
+  const coinGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.045, 40);
+  const coinMat = new THREE.MeshStandardMaterial({ color: 0xf2b705, metalness: 0.75, roughness: 0.28 });
+  const spots = [[-1.9, 0.95, 0.5], [1.95, 1.05, 0.2], [-1.75, -0.95, 0.3], [1.85, -0.8, 0.6], [0.2, 1.2, -0.3], [-0.6, -1.15, 0.4]];
+  const coins = spots.map(([x, y, z], i) => {
+    const m = new THREE.Mesh(coinGeo, coinMat);
+    m.position.set(x, y, z); m.rotation.set(Math.random() * 3, 0, Math.random() * 3);
+    m.scale.setScalar(0.7 + (i % 3) * 0.25); m.userData = { y, i };
+    group.add(m); return m;
+  });
+
+  const resize = () => {
+    const { width, height } = box.getBoundingClientRect();
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height; camera.updateProjectionMatrix();
+    camera.position.z = (W / camera.aspect / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    renderer.render(scene, camera);
+  };
+
+  new THREE.TextureLoader().load("assets/logo.png", (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const logo = new THREE.Mesh(
+      new THREE.PlaneGeometry(PW, PH),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+    );
+    group.add(logo);
+
+    box.querySelector("img").remove(); // WebGL siap, buang fallback
+    box.append(renderer.domElement);
+    new ResizeObserver(resize).observe(box); resize();
+    if (still) return;
+
+    // tilt ikut kursor / sentuhan
+    const t = { x: 0, y: 0 };
+    addEventListener("pointermove", (e) => {
+      t.x = (e.clientX / innerWidth - 0.5) * 2; t.y = (e.clientY / innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    let visible = true, raf;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(box);
+    const clock = new THREE.Clock();
+    const loop = () => {
+      if (!visible) return;
+      const s = clock.getElapsedTime();
+      group.rotation.y += (t.x * 0.35 - group.rotation.y) * 0.06;
+      group.rotation.x += (t.y * 0.2 - group.rotation.x) * 0.06;
+      logo.position.y = Math.sin(s * 1.1) * 0.04;
+      coins.forEach((c) => {
+        c.rotation.x += 0.012; c.rotation.z += 0.008;
+        c.position.y = c.userData.y + Math.sin(s * 1.2 + c.userData.i) * 0.08;
+      });
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }, undefined, () => {}); // gagal muat tekstur → fallback <img> kekal
+} catch (e) { /* tiada WebGL → fallback <img> kekal */ }
+</script>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold:.15 });
+  document.querySelectorAll(".pop").forEach(el => io.observe(el));
+})();
+</script>
+<script src="assets/problem-scene.js"></script>
+</body>
+</html>

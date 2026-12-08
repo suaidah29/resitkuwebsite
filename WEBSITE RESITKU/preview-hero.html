@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratonton Hero Resitku</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --y:#FFC800; --yd:#C99700; --ink:#14120b; --h:"Montserrat","Inter",system-ui,sans-serif; --b:"Inter",system-ui,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:var(--b); background:#e9e6dc; color:var(--ink); }
+  a { color:inherit; text-decoration:none; }
+  .tag { font:700 13px var(--h); letter-spacing:.12em; text-transform:uppercase; padding:26px 40px 10px; color:#6b6550; }
+  .frame { position:relative; overflow:hidden; margin:0 0 36px; min-height:700px; }
+  nav { position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:22px 40px; }
+  nav img { height:64px; display:block; }
+  .links { display:flex; gap:34px; font:600 15px var(--h); }
+  .cta { display:flex; gap:10px; align-items:center; }
+  .lang { display:flex; padding:3px; border-radius:99px; border:1.5px solid currentColor; opacity:.9; font:700 13px var(--h); }
+  .lang span { padding:8px 12px; border-radius:99px; } .lang .on { background:var(--y); color:#14120b; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:99px; font:700 15px var(--h); }
+  .btn.y { background:var(--y); color:#14120b; box-shadow:0 10px 24px rgba(255,200,0,.35); }
+  .btn.o { border:1.5px solid currentColor; }
+  h1 { font:800 clamp(38px,4.6vw,66px)/1.05 var(--h); letter-spacing:-.025em; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,#FFC800,#B98600); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  p.lead { font-size:19px; line-height:1.6; max-width:480px; margin-top:20px; }
+  .badge { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:99px; font:700 12px var(--h); letter-spacing:.08em; text-transform:uppercase; }
+  .glass { position:absolute; z-index:4; padding:14px 18px; border-radius:18px; font:600 14px var(--h); display:flex; gap:12px; align-items:center; backdrop-filter:blur(14px); }
+  .glass small { display:block; font:500 12px var(--b); opacity:.7; margin-top:2px; }
+  .dot { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:var(--y); color:#14120b; font-weight:800; }
+
+  /* 1 split */
+  .c1 { background:radial-gradient(60% 80% at 75% 55%,#FFF0B8 0%,rgba(255,240,184,0) 70%),#FFFBEF; }
+  .c1 .wrap { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; padding-left:40px; min-height:600px; }
+  .c1 .copy { padding-bottom:40px; }
+  .c1 .badge { background:#fff; border:1px solid #F0DE9C; color:var(--yd); box-shadow:0 4px 14px rgba(201,151,0,.12); }
+  .c1 h1 { margin-top:22px; }
+  .c1 .row { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .c1 .row .o { color:var(--ink); }
+  .c1 .trust { margin-top:34px; display:flex; gap:12px; align-items:center; font-size:14px; color:#5b5642; }
+  .c1 .trust b { font-family:var(--h); font-size:20px; color:var(--ink); }
+  .c1 .man { align-self:end; justify-self:end; width:100%; max-width:860px; position:relative; }
+  .c1 .man img { width:100%; display:block; filter:drop-shadow(0 24px 34px rgba(120,80,0,.2)); }
+  .c1 .g1 { left:0; top:22%; background:rgba(255,255,255,.75); border:1px solid #fff; box-shadow:0 16px 36px rgba(120,80,0,.15); }
+  .c1 .g2 { right:6%; top:8%; background:rgba(255,255,255,.75); border:1px solid #fff; box-shadow:0 16px 36px rgba(120,80,0,.15); }
+
+  /* 2 dark */
+  .c2 { background:radial-gradient(50% 60% at 72% 50%,rgba(255,200,0,.28),rgba(255,200,0,0) 70%),linear-gradient(180deg,#0d0c08,#18150b); color:#fff; }
+  .c2 nav img { background:#fff; border-radius:14px; padding:6px 14px; height:60px; }
+  .c2 .wrap { display:grid; grid-template-columns:1fr 1.1fr; align-items:center; padding-left:40px; min-height:600px; }
+  .c2 .badge { background:rgba(255,200,0,.12); border:1px solid rgba(255,200,0,.4); color:var(--y); }
+  .c2 h1 { margin-top:22px; } .c2 p.lead { color:#cfc9b4; }
+  .c2 .row { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .c2 .man { align-self:end; justify-self:end; max-width:820px; width:100%; }
+  .c2 .man img { width:100%; display:block; filter:drop-shadow(0 0 60px rgba(255,200,0,.25)); }
+  .c2 .g1 { left:52%; top:26%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); }
+  .c2 .g2 { right:5%; top:14%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); }
+
+  /* 3 centered */
+  .c3 { background:linear-gradient(180deg,#fff 0%,#FFF6D6 100%); text-align:center; }
+  .c3 .top { position:relative; z-index:3; max-width:820px; margin:30px auto 0; padding:0 24px; }
+  .c3 .badge { background:#14120b; color:var(--y); }
+  .c3 h1 { margin-top:20px; } .c3 p.lead { margin:18px auto 0; }
+  .c3 .row { display:flex; gap:14px; margin-top:28px; justify-content:center; }
+  .c3 .row .o { color:var(--ink); }
+  .c3 .man { position:relative; width:min(820px,92%); margin:10px auto 0; }
+  .c3 .man img { width:100%; display:block; mask-image:linear-gradient(#000 80%,transparent); -webkit-mask-image:linear-gradient(#000 80%,transparent); }
+  .c3 .glass { background:#fff; box-shadow:0 18px 40px rgba(120,80,0,.16); text-align:left; }
+  .c3 .g1 { left:0; top:38%; } .c3 .g2 { right:0; top:20%; } .c3 .g3 { right:4%; top:62%; }
+
+  @media (max-width:960px) { .links{display:none} .wrap{grid-template-columns:1fr!important;padding:0 24px!important;text-align:center} .lead{margin-inline:auto} .row,.trust{justify-content:center} .glass{display:none} }
+</style>
+</head>
+<body>
+
+<div class="tag">Konsep 1 — Split klasik (disyorkan)</div>
+<section class="frame c1">
+  <nav>
+    <img src="../wp-content/themes/resitku/assets/logo-nav.png" alt="Resitku">
+    <div class="links"><a>Ciri</a><a>Cara Guna</a><a>Resitku Biz</a><a>Harga</a><a>FAQ</a></div>
+    <div class="cta"><div class="lang"><span class="on">BM</span><span>EN</span></div><a class="btn o" style="color:#14120b">Log Masuk</a><a class="btn y">Mulakan →</a></div>
+  </nav>
+  <div class="wrap">
+    <div class="copy">
+      <span class="badge">● Mudah dan Selamat</span>
+      <h1>Urus resit perniagaan anda <em>dalam beberapa saat.</em></h1>
+      <p class="lead">Imbas, simpan dan jejak setiap resit di satu tempat. Laporan untung rugi siap tanpa kerja manual.</p>
+      <div class="row"><a class="btn y">Mulakan Percuma →</a><a class="btn o">Lihat Cara Guna</a></div>
+      <div class="trust"><b>1,000+</b> perniagaan menggunakan Resitku</div>
+    </div>
+    <div class="man">
+      <div class="glass g1"><div class="dot">✓</div><div>Resit diimbas<small>OR202607304295 · RM 6.10</small></div></div>
+      <div class="glass g2"><div class="dot">5j</div><div>Jimat 5 jam<small>setiap bulan</small></div></div>
+      <img src="../wp-content/themes/resitku/assets/hero-man.png" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="tag">Konsep 2 — Gelap premium (hitam dan emas)</div>
+<section class="frame c2">
+  <nav>
+    <img src="../wp-content/themes/resitku/assets/logo-nav.png" alt="Resitku">
+    <div class="links"><a>Ciri</a><a>Cara Guna</a><a>Resitku Biz</a><a>Harga</a><a>FAQ</a></div>
+    <div class="cta"><div class="lang"><span class="on">BM</span><span>EN</span></div><a class="btn o">Log Masuk</a><a class="btn y">Mulakan →</a></div>
+  </nav>
+  <div class="wrap">
+    <div class="copy">
+      <span class="badge">● Mudah dan Selamat</span>
+      <h1>Kewangan perniagaan anda, <em>kemas dan terkawal.</em></h1>
+      <p class="lead">Resitku mengumpul setiap resit dan menukarnya kepada laporan yang jelas, selamat disimpan dan sedia untuk akauntan.</p>
+      <div class="row"><a class="btn y">Mulakan Percuma →</a><a class="btn o">Resitku Biz</a></div>
+    </div>
+    <div class="man">
+      <div class="glass g1"><div class="dot">✓</div><div>Disulitkan<small>Data anda selamat</small></div></div>
+      <div class="glass g2"><div class="dot">↗</div><div>Laporan automatik<small>Untung rugi bulanan</small></div></div>
+      <img src="../wp-content/themes/resitku/assets/hero-man.png" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="tag">Konsep 3 — Pusat dengan gambar besar</div>
+<section class="frame c3">
+  <nav>
+    <img src="../wp-content/themes/resitku/assets/logo-nav.png" alt="Resitku">
+    <div class="links"><a>Ciri</a><a>Cara Guna</a><a>Resitku Biz</a><a>Harga</a><a>FAQ</a></div>
+    <div class="cta"><div class="lang"><span class="on">BM</span><span>EN</span></div><a class="btn o" style="color:#14120b">Log Masuk</a><a class="btn y">Mulakan →</a></div>
+  </nav>
+  <div class="top">
+    <span class="badge">● Mudah dan Selamat</span>
+    <h1>Setiap resit, <em>satu aplikasi.</em></h1>
+    <p class="lead">Imbas resit, jejak perbelanjaan dan lihat untung rugi anda pada bila-bila masa.</p>
+    <div class="row"><a class="btn y">Mulakan Percuma →</a><a class="btn o">Lihat Cara Guna</a></div>
+  </div>
+  <div class="man">
+    <div class="glass g1"><div class="dot">✓</div><div>128 resit<small>bulan ini</small></div></div>
+    <div class="glass g2"><div class="dot">RM</div><div>RM 507.00<small>pendapatan</small></div></div>
+    <div class="glass g3"><div class="dot">↗</div><div>23% pendapatan<small>Mei 2023</small></div></div>
+    <img src="../wp-content/themes/resitku/assets/hero-man.png" alt="">
+  </div>
+</section>
+
+</body>
+</html>

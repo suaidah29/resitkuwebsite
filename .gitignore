@@ -1,0 +1,18 @@
+# Local secrets and WordPress database credentials.
+/wp-config.php
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary files, caches and local database exports.
+/.tmp-video/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+*.log
+*.sql
+*.sql.gz
+.DS_Store
+Thumbs.db

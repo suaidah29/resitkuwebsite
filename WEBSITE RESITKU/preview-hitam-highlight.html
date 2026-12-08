@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview Hitam + Highlight Kuning</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Kalam:wght@700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;font-family:Manrope,sans-serif;background:#f4f1ea;color:#111}
+h1.page{font-size:18px;margin:0 0 24px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 1px 3px #0002}
+.card small{display:block;font:600 12px Manrope;color:#666;margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase}
+h2{margin:0 0 18px;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.35;letter-spacing:-.02em}
+h2 em{color:#111;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.15em}
+.k em{font-family:Kalam,cursive;font-weight:700}
+/* 1 marker bawah */
+.a em{background:linear-gradient(transparent 52%,#FFC400 52%,#FFC400 92%,transparent 92%);padding:0 .12em}
+/* 2 highlight penuh */
+.b em{background:#FFD23F;padding:0 .2em;border-radius:6px}
+/* 3 sapuan berus tak sekata */
+.c em{background:#FFC400;padding:0 .22em;border-radius:48% 12% 40% 14% / 18% 55% 14% 50%;transform:rotate(-1deg);display:inline-block}
+/* 4 garis bawah tebal */
+.d em{box-shadow:inset 0 -.32em 0 #FFC400;padding:0 .05em}
+</style>
+</head>
+<body>
+<h1 class="page">Preview teks hitam + highlight kuning: serif italic (atas) dan Kalam (bawah)</h1>
+<div class="grid">
+<div class="card a"><small>1 · Marker separuh bawah</small><h2 class="s">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2><h2 class="k">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2></div>
+<div class="card b"><small>2 · Highlight penuh lembut</small><h2 class="s">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2><h2 class="k">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2></div>
+<div class="card c"><small>3 · Sapuan berus tak sekata</small><h2 class="s">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2><h2 class="k">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2></div>
+<div class="card d"><small>4 · Garis bawah tebal</small><h2 class="s">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2><h2 class="k">Segalanya Bermula Dengan <em>Resit Yang Tersusun</em></h2></div>
+</div>
+</body>
+</html>
