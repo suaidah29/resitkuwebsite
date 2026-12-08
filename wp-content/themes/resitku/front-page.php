@@ -83,7 +83,7 @@ mt_srand( 7 ); // tetap supaya susunan sama setiap kali
     <div class="problem-layout">
     <div class="problem-copy">
     <p class="eyebrow" data-ms="Realiti" data-en="The Reality">Realiti</p>
-    <h2 id="problem-h" data-ms="Masalah yang <em>individu &amp; business owner</em> hadapi" data-en="Problems <em>individuals &amp; business owners</em> face">Masalah yang <em>individu &amp; business owner</em> hadapi</h2>
+    <h2 id="problem-h" data-ms="Masalah yang <em>individu dan business owner</em> kerap hadapi" data-en="Problems <em>individuals and business owners</em> often face">Masalah yang <em>individu dan business owner</em> kerap hadapi</h2>
     <p class="intro" data-ms="Kerja harian ramai boleh uruskan. Tapi bila sampai bab rekod, laporan dan cukai, mulalah pening." data-en="Most owners handle the day-to-day just fine. But records, reports and tax? That's where it gets messy.">Kerja harian ramai boleh uruskan. Tapi bila sampai bab rekod, laporan dan cukai, mulalah pening.</p>
 
     </div>
