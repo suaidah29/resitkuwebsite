@@ -720,7 +720,7 @@ Text Domain: resitku
   @media (prefers-reduced-motion: reduce) { .tbody, .tour-laptop .biz-laptop-screen img, .tnum, .tbtn { transition: none; } .tour-laptop .biz-laptop-screen img { transform: none; } }
 
   /* Apa Yang Kami Tawarkan (selepas Resitku Biz) */
-  .offer { position: relative; z-index: 3; padding: 100px 24px; background: #fff; }
+  .offer { position: relative; z-index: 3; padding: 100px 24px 150px; background: #fff; } /* bawah lebih: .testi naik 64px (--lap) dengan tepi gerigi, beri jarak dari kad */
   .offer h2 { text-align: center; font-weight: 700; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -.02em; }
   .offer h2 em { font-style: normal; color: #8a6a00; }
   .offer-grid { list-style: none; width: min(1160px, 100%); margin: 48px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -785,7 +785,7 @@ Text Domain: resitku
   .obody p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: #3b3829; }
   .olink { margin-top: auto; padding-top: 22px; font: 700 16px var(--font-head); color: #8a6a00; text-decoration: underline; text-underline-offset: 4px; }
   .olink:hover, .olink:focus-visible { color: var(--ink); outline: none; }
-  @media (max-width: 900px) { .offer-grid { grid-template-columns: 1fr; max-width: 460px; } .offer { padding: 70px 20px; } }
+  @media (max-width: 900px) { .offer-grid { grid-template-columns: 1fr; max-width: 460px; } .offer { padding: 70px 20px 120px; } }
 
   /* Harga: dua pelan berbentuk resit (tepi bawah bergerigi); Resitku Biz gelap dengan cop promosi */
   .pt-stack { position: relative; z-index: 3; }
