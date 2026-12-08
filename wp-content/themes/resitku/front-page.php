@@ -622,6 +622,7 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#D4FF3F"/><path fill="#11151c" d="M12 37l7-24h7l-7 24zM24 37l7-24h7l-7 24z"/><path fill="#D4FF3F" d="M29 20l3-3 3 3-3 3z"/></svg>
     <span><small data-ms="Dah cuba Gerak Luu? Produk terbaharu kami" data-en="Tried Gerak Luu yet? Our newest product">Dah cuba Gerak Luu? Produk terbaharu kami</small><b>Gerak Luu</b><span data-ms="Navigasi untuk jalan Malaysia" data-en="Navigation for Malaysian roads">Navigasi untuk jalan Malaysia</span></span>
     <i aria-hidden="true">gerakluu.com &rarr;</i>
+    <small class="cad-credit" aria-hidden="true">Imej peta &copy; Google</small>
   </a>
 </section>
 

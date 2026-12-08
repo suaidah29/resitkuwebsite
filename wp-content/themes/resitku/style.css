@@ -948,7 +948,8 @@ Text Domain: resitku
   @media (max-width: 860px) { .ccta { flex-direction: column; align-items: flex-start; margin-top: 48px; } }
   /* kad produk baharu Appvolusi (Gerak Luu): gaya sama seperti .csoc dan butang hitam di bahagian komuniti */
   /* lebar sama seperti .ccta; latar peta gaya Google Maps (SVG), kabur ke krim di kiri untuk teks dan ke kuning di kanan */
-  .cad { width: min(1160px, 100%); margin: 40px auto 0; display: flex; align-items: center; gap: 20px; padding: clamp(20px, 3vw, 32px); border: 2px solid var(--ink); border-radius: 24px; background: linear-gradient(90deg, rgba(255,252,243,.94) 0%, rgba(255,252,243,.8) 38%, rgba(255,200,0,0) 62%, rgba(255,200,0,.95) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 200' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='1160' height='200' fill='%23F3EFE6'/%3E%3Cpath d='M0 150C120 120 200 190 330 170V200H0Z' fill='%23AADAFF'/%3E%3Crect x='420' y='20' width='130' height='70' rx='8' fill='%23C8E6C9'/%3E%3Crect x='760' y='110' width='110' height='70' rx='8' fill='%23C8E6C9'/%3E%3Cg stroke='%23fff' stroke-width='9' fill='none'%3E%3Cpath d='M0 60H1160M0 130H1160M180 0V200M470 0V200M690 0V200M930 0V200M1090 0V200'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='4' fill='none'%3E%3Cpath d='M0 100H1160M60 0V200M320 0V200M580 0V200M820 0V200M1010 0V200'/%3E%3C/g%3E%3Cpath d='M0 190L420 100L760 70L1160 10' stroke='%23F9D77E' stroke-width='12' fill='none'/%3E%3Cpath d='M0 190L420 100L760 70L1160 10' stroke='%23E9B949' stroke-width='2' fill='none'/%3E%3C/svg%3E") center / cover, var(--paper); color: var(--ink); box-shadow: 0 18px 40px rgba(120,80,0,.22); transition: transform .2s; }
+  .cad { width: min(1160px, 100%); margin: 40px auto 0; display: flex; align-items: center; gap: 20px; padding: clamp(20px, 3vw, 32px); border: 2px solid var(--ink); border-radius: 24px; background: linear-gradient(90deg, rgba(255,252,243,.94) 0%, rgba(255,252,243,.82) 38%, rgba(255,252,243,.22) 62%, rgba(255,200,0,.95) 100%), url(assets/gerakluu-map.webp) center 40% / cover no-repeat, var(--paper); color: var(--ink); box-shadow: 0 18px 40px rgba(120,80,0,.22); transition: transform .2s; }
+  .cad .cad-credit { position: absolute; z-index: 2; right: 14px; bottom: 6px; font: 500 10px var(--font); color: rgba(17,17,17,.55); pointer-events: none; } /* atribusi imej peta */
   .cad > svg { flex: none; width: 68px; height: 68px; }
   .cad span { display: grid; font-size: 17px; line-height: 1.4; color: #3b3829; }
   .cad small { font-size: 14px; font-weight: 700; color: #5c4400; }
@@ -961,6 +962,7 @@ Text Domain: resitku
   .cad:hover i { background: #000; }
   .cad:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   @media (max-width: 520px) { .cad i { display: none; } }
+  @media (max-width: 640px) { .cad { background-image: linear-gradient(90deg, rgba(255,252,243,.95) 0%, rgba(255,252,243,.88) 62%, rgba(255,200,0,.9) 100%), url(assets/gerakluu-map.webp); } .cad .cad-credit { top: 5px; bottom: auto; right: 12px; } } /* telefon: teks menutup hampir seluruh kad, jadi peta dilembutkan lagi */
   @media (prefers-reduced-motion: reduce) { .cad { transition: none; } .cad::after { animation: none; display: none; } }
   .cpics { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; height: clamp(300px, 36vw, 500px); }
   .crow--rev .cpics { grid-template-columns: 1fr; }
