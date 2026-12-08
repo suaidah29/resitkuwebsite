@@ -47,7 +47,7 @@
 
 /* Desktop: bahagian ni "dipaku" satu skrin. Halaman berhenti, scroll hanya menukar resit yang aktif. */
 @media(min-width:901px) {
-  .problem { padding:0; height:calc(100vh + 142vh); overflow:clip; } /* 142vh = jarak scroll untuk 5 resit (~28vh setiap satu) */
+  .problem { padding:0; height:calc(100vh + 190vh); overflow:clip; } /* 190vh: 5 resit (~28vh setiap satu) dalam 75% pertama, baki ruang rehat sebelum gelembung kuning */
   .problem-in {
     position:sticky; top:0; height:100vh; box-sizing:border-box; max-width:none; margin:0;
     padding:clamp(96px, 12vh, 124px) 24px clamp(16px, 3vh, 36px);

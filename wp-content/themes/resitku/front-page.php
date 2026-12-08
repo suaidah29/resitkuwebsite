@@ -674,9 +674,9 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
     ticking = false;
     var mid = innerHeight / 2, best = 0, d = Infinity, all = false;
     if (matchMedia('(min-width:901px)').matches) { // desktop: bahagian dipaku, resit aktif ikut kemajuan scroll dalam section
-      var sr = list.closest('.problem').getBoundingClientRect(), raw = -sr.top / Math.max(1, sr.height - innerHeight), pr = Math.max(0, Math.min(.999, raw));
-      best = Math.floor(pr * steps.length);
-      all = raw >= .94; // semua masalah ditanda ✓ sebelum resit terbang ke penyelesaian
+      var sr = list.closest('.problem').getBoundingClientRect(), raw = -sr.top / Math.max(1, sr.height - innerHeight), pr = Math.max(0, Math.min(.999, raw / .75));
+      best = Math.floor(pr * steps.length); // kad bergilir dalam 75% pertama; baki = ruang rehat sebelum gelembung kuning
+      all = raw >= .8; // semua masalah ditanda ✓ sebelum resit terbang ke penyelesaian
     } else steps.forEach(function (s, i) { var r = s.getBoundingClientRect(), dd = Math.abs(r.top + r.height / 2 - mid); if (dd < d) { d = dd; best = i; } });
     steps.forEach(function (s, i) { s.classList.toggle('on', i === best); s.classList.toggle('done', all || i < best); });
   }
@@ -689,7 +689,7 @@ $t = function ( $pair ) { return 'data-ms="' . esc_attr( $pair[0] ) . '" data-en
   var ticking = false;
   function update() {
     ticking = false;
-    var r = sec.getBoundingClientRect(), n = Math.max(0, Math.min(1, (innerHeight - r.bottom) / (innerHeight * .45)));
+    var r = sec.getBoundingClientRect(), n = Math.max(0, Math.min(1, (innerHeight - r.bottom - innerHeight * .2) / (innerHeight * .45))); // tunggu 20% skrin dulu, beri ruang pada kad
     flood.style.setProperty('--f', (n * n * (3 - 2 * n)).toFixed(3));
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
